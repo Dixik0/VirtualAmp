@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=5.0">
+<link rel="stylesheet" href="./styles.css?v=6.0">
 </head>
 <body>
 <div class="workspace">
@@ -16,11 +16,11 @@
     <a class="brand" href="#"><span class="brand-mark">A<span>✳</span></span><span class="brand-name">AMPHORIA<small>GUITAR WORKSTATION</small></span></a>
     <div class="side-label">WORKSPACE</div>
     <nav class="side-nav">
-      <a class="nav-link active" href="#studio"><span>◫</span> Studio <i>01</i></a>
-      <a class="nav-link" href="#pedals"><span>▦</span> Pedalboard <i>02</i></a>
-      <a class="nav-link" href="#lab"><span>⌁</span> Sound Lab <i>04</i></a>
-      <a class="nav-link" href="#tools"><span>✧</span> Presets & tools <i>03</i></a>
-      <a class="nav-link" href="#recorder"><span>◉</span> Recordings <i>04</i></a>
+      <a class="nav-link active" href="#studio" data-page="studio"><span>◫</span> Studio <i>01</i></a>
+      <a class="nav-link" href="#pedals" data-page="pedalboard"><span>▦</span> Pedalboard <i>02</i></a>
+      <a class="nav-link" href="#lab" data-page="lab"><span>⌁</span> Sound Lab <i>04</i></a>
+      <a class="nav-link" href="#tools" data-page="tools"><span>✧</span> Presets & tools <i>03</i></a>
+      <a class="nav-link" href="#recorder" data-page="recordings"><span>◉</span> Recordings <i>04</i></a>
     </nav>
     <div class="sidebar-spacer"></div>
     <div class="side-engine">
@@ -33,7 +33,7 @@
 
   <main class="main-area" id="studio">
     <header class="topbar">
-      <div class="crumb">WORKSPACE <span>/</span> <b>STUDIO</b></div>
+      <div class="crumb">WORKSPACE <span>/</span> <b id="pageTitle">STUDIO</b></div>
       <div class="top-actions"><div class="engine-status"><span class="dot" id="statusDot"></span><span id="statusText">Engine offline</span></div><div class="avatar">DX</div></div>
     </header>
 
@@ -42,7 +42,8 @@
       <div class="welcome-stamp"><span>AMPHORIA</span><b>∞</b><small>PLAY LOUD<br>STAY CREATIVE</small></div>
     </section>
 
-    <section class="signal-flow panel" aria-label="Signal routing"><div class="flow-head"><span>ROUTING MATRIX</span><b>LIVE SIGNAL PATH</b><span class="flow-live"><i></i> LOCAL</span></div><div class="flow-track"><div class="flow-node input-node"><small>INPUT</small><strong>GUITAR IN</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 01</small><strong>GAIN</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 02</small><strong>MODULATION</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 03</small><strong>SPACE FX</strong></div><span class="flow-wire"></span><div class="flow-node output-node"><small>OUTPUT</small><strong>MASTER OUT</strong></div></div></section>\n    <section class="panel input-panel" id="inputPanel" aria-label="Audio input">
+    <section data-page-section="studio" class="signal-flow panel" aria-label="Signal routing"><div class="flow-head"><span>ROUTING MATRIX</span><b>LIVE SIGNAL PATH</b><span class="flow-live"><i></i> LOCAL</span></div><div class="flow-track"><div class="flow-node input-node"><small>INPUT</small><strong>GUITAR IN</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 01</small><strong>GAIN</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 02</small><strong>MODULATION</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 03</small><strong>SPACE FX</strong></div><span class="flow-wire"></span><div class="flow-node output-node"><small>OUTPUT</small><strong>MASTER OUT</strong></div></div></section>
+    <section data-page-section="studio" class="panel input-panel" id="inputPanel" aria-label="Audio input">
       <div class="panel-heading"><div class="heading-left"><span class="step">01</span><div><h2>INPUT SIGNAL</h2><p>Get your guitar into the chain</p></div></div><span class="live-chip"><span></span> INPUT STAGE</span></div>
       <div class="input-main">
         <div class="input-device"><label for="deviceSelect">AUDIO SOURCE</label><select id="deviceSelect" aria-label="Microphone"><option value="">Default microphone</option></select></div>
@@ -56,7 +57,7 @@
       </div>
     </section>
 
-    <section class="amp-panel" id="ampPanel">
+    <section data-page-section="studio" class="amp-panel" id="ampPanel">
       <div class="amp-topline"><div><span class="step">02</span><span class="amp-kicker">THE AMPLIFIER</span></div><span class="amp-model">AMPHORIA / VIRTUAL SERIES 001</span></div>
       <div class="amp-face">
         <div class="amp-branding"><div class="amp-symbol">A</div><div><strong>AMPHORIA</strong><small>ALL-TUBE CHARACTER · DIGITAL HEART</small></div></div>
@@ -66,7 +67,7 @@
       </div>
     </section>
 
-    <section class="panel pedal-section" id="pedals">
+    <section data-page-section="pedalboard" class="panel pedal-section" id="pedals">
       <div class="panel-heading"><div class="heading-left"><span class="step">03</span><div><h2>YOUR PEDALBOARD</h2><p>Click on. Dial in. Find your sound.</p></div></div><span class="live-chip">SIGNAL CHAIN <b>05</b></span></div>
       <div class="pedalboard">
         <article class="pedal pedal-drive"><div class="pedal-top"><span class="pedal-type">GAIN / 01</span><label class="pedal-power"><input class="switch" id="overdriveOn" type="checkbox"><span></span></label></div><div class="pedal-name">OVERDRIVE</div><div class="pedal-desc">Warm · Crunch · Bite</div><div class="pedal-knob"><label for="drive">DRIVE <output id="driveVal">0%</output></label><input id="drive" type="range" min="0" max="100" value="0"></div><div class="pedal-knob compact-knob"><label for="odTone">TONE <output id="odToneVal">60%</output></label><input id="odTone" type="range" min="0" max="100" value="60"></div><div class="pedal-knob compact-knob"><label for="odLevel">LEVEL <output id="odLevelVal">100%</output></label><input id="odLevel" type="range" min="0" max="150" value="100"></div><div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div></article>
@@ -79,7 +80,7 @@
     </section>
 
 
-    <section class="panel advanced-panel" id="lab">
+    <section data-page-section="lab" class="panel advanced-panel" id="lab">
       <div class="panel-heading"><div class="heading-left"><span class="step">04</span><div><h2>THE SOUND LAB</h2><p>Shape the signal beyond the basic pedalboard.</p></div></div><span class="live-chip">ADVANCED FX</span></div>
       <div class="advanced-grid">
         <article class="fx-card"><div class="fx-head"><b>NOISE GATE</b><label class="fx-toggle"><input id="gateOn" type="checkbox"><span></span></label></div><p>Reduce quiet background noise between notes.</p><label>THRESHOLD <output id="gateThresholdVal">-42 dB</output></label><input id="gateThreshold" type="range" min="-70" max="-20" value="-42"></article>
@@ -97,7 +98,7 @@
       </div>
     </section>
 
-    <section class="panel utility-panel" id="tools">
+    <section data-page-section="tools" class="panel utility-panel" id="tools">
       <div class="panel-heading"><div class="heading-left"><span class="step">05</span><div><h2>STUDIO EXTRAS</h2><p>Little tools. Big ideas.</p></div></div><span class="live-chip">CREATIVE TOOLS</span></div>
       <div class="tools-grid">
         <div class="tool-card"><div class="tool-title"><strong>PRESET LIBRARY</strong><span class="tool-icon">✳</span></div><p>Pick a starting point for your next sound.</p><div class="inputrow"><select id="presetSelect" aria-label="Sound preset"><option value="clean">Crystal Clean</option><option value="crunch">Classic Crunch</option><option value="metal">Modern Metal</option><option value="ambient">Dreamy Ambient</option></select><button id="loadPresetBtn">Load preset ↗</button></div><button id="savePresetBtn" class="subtle-btn">＋ Save current preset</button><small id="presetStatus" class="tool-status">Presets stay in this browser.</small></div>
@@ -105,7 +106,7 @@
       </div>
     </section>
 
-    <section class="panel recorder-panel" id="recorder">
+    <section data-page-section="recordings" class="panel recorder-panel" id="recorder">
       <div class="panel-heading"><div class="heading-left"><span class="step">06</span><div><h2>CAPTURE THE MOMENT</h2><p>Record a riff before it disappears.</p></div></div><span class="live-chip">LOOPER / RECORDER</span></div>
       <div class="recorder-grid"><div><div class="timer" id="timer">00:00.0</div><div class="wave"><canvas id="scope"></canvas></div></div><div class="transport"><button class="primary" id="recordBtn" disabled>● Record</button><button id="stopRecBtn" disabled>■ Stop recording</button><button id="playBtn" disabled>▶ Play last take</button><button id="loopBtn" disabled>↻ Repeat: Off</button><button id="stopPlayBtn" disabled>Stop playback</button></div></div>
       <div class="clips" id="clips"><div class="hint">Your recordings will appear here.</div></div>

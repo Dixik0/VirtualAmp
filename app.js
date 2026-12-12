@@ -8,7 +8,45 @@ function updateLatencyReadout(){if(!ctx)return;const parts=[];if(Number.isFinite
 function makeCurve(amount){const n=44100,curve=new Float32Array(n),k=1+amount*18,norm=Math.tanh(k);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;curve[i]=Math.tanh(k*x)/norm;}return curve}
 function makeHardClipCurve(amount){const n=44100,curve=new Float32Array(n),drive=1+amount*24,limit=1/(1+amount*2.2);for(let i=0;i<n;i++){const x=(i*2/(n-1)-1)*drive;curve[i]=Math.max(-limit,Math.min(limit,x))/limit;}return curve}
 function impulse(seconds=2.1,decay=2.4){const rate=ctx.sampleRate,length=rate*seconds,b=ctx.createBuffer(2,length,rate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,decay)}return b}
-function connectGraph(){
+
+/* Sound Lab audio graph, in the same script scope as the core engine */
+let labOutput, labGate, labCabLow, labCabHigh, labComp, labChorusDelay, labChorusWet, labChorusLfo, labPhaser, labPhaserLfo, labFlangeDelay, labFlangeWet, labFlangeLfo;
+function connectSoundLab(){
+ labOutput=ctx.createGain();
+ labGate=ctx.createDynamicsCompressor();labGate.knee.value=0;labGate.ratio.value=20;labGate.attack.value=.003;labGate.release.value=.09;
+ labCabLow=ctx.createBiquadFilter();labCabLow.type='highpass';labCabHigh=ctx.createBiquadFilter();labCabHigh.type='lowpass';
+ labComp=ctx.createDynamicsCompressor();labComp.knee.value=18;labComp.attack.value=.008;labComp.release.value=.16;
+ const chorusIn=ctx.createGain(),chorusDry=ctx.createGain(),chorusWetIn=ctx.createGain();
+ labChorusDelay=ctx.createDelay(.05);labChorusDelay.delayTime.value=.018;labChorusWet=ctx.createGain();labChorusLfo=ctx.createOscillator();const chorusDepth=ctx.createGain();labChorusLfo.frequency.value=.8;chorusDepth.gain.value=.0035;labChorusLfo.connect(chorusDepth);chorusDepth.connect(labChorusDelay.delayTime);labChorusLfo.start();
+ labPhaser=ctx.createBiquadFilter();labPhaser.type='allpass';labPhaser.frequency.value=900;labPhaser.Q.value=.7;labPhaserLfo=ctx.createOscillator();const phaseDepth=ctx.createGain();labPhaserLfo.frequency.value=.35;phaseDepth.gain.value=650;labPhaserLfo.connect(phaseDepth);phaseDepth.connect(labPhaser.frequency);labPhaserLfo.start();
+ const flangeIn=ctx.createGain(),flangeDry=ctx.createGain(),flangeWetIn=ctx.createGain();
+ labFlangeDelay=ctx.createDelay(.04);labFlangeDelay.delayTime.value=.006;labFlangeWet=ctx.createGain();labFlangeLfo=ctx.createOscillator();const flangeDepth=ctx.createGain();labFlangeLfo.frequency.value=.25;flangeDepth.gain.value=.0025;labFlangeLfo.connect(flangeDepth);flangeDepth.connect(labFlangeDelay.delayTime);labFlangeLfo.start();
+ master.connect(labGate);labGate.connect(labCabLow);labCabLow.connect(labCabHigh);labCabHigh.connect(labComp);
+ labComp.connect(chorusIn);chorusIn.connect(chorusDry);chorusIn.connect(labChorusDelay);labChorusDelay.connect(labChorusWet);
+ chorusDry.connect(labPhaser);labChorusWet.connect(labPhaser);
+ labPhaser.connect(flangeIn);flangeIn.connect(flangeDry);flangeIn.connect(labFlangeDelay);labFlangeDelay.connect(labFlangeWet);
+ flangeDry.connect(labOutput);labFlangeWet.connect(labOutput);
+ applySoundLab();
+}
+function applySoundLab(){
+ if(!ctx||!labOutput)return;
+ const now=ctx.currentTime;
+ labGate.threshold.setTargetAtTime($('gateOn').checked?+$('gateThreshold').value:-100,now,.03);
+ const cabMap={vintage:[75,6200],modern:[90,7600],open:[85,6800],bright:[110,9200]};
+ const cab=cabMap[$('cabType').value]||cabMap.vintage;
+ labCabLow.frequency.setTargetAtTime($('cabOn').checked?cab[0]:10,now,.04);
+ labCabHigh.frequency.setTargetAtTime($('cabOn').checked?cab[1]:20000,now,.04);
+ const comp=+$('compAmount').value/100;
+ labComp.threshold.setTargetAtTime($('compOn').checked?-12-comp*32:0,now,.04);
+ labComp.ratio.setTargetAtTime($('compOn').checked?2+comp*8:1,now,.04);
+ labChorusWet.gain.setTargetAtTime($('chorusOn').checked?+$('chorusDepth').value/100*.65:0,now,.04);
+ labChorusLfo.frequency.setTargetAtTime(.15+(+$('chorusDepth').value/100)*1.7,now,.04);
+ labPhaser.frequency.setTargetAtTime(400+(+$('phaserRate').value)*18,now,.04);
+ labPhaserLfo.frequency.setTargetAtTime(.08+(+$('phaserRate').value/100)*1.4,now,.04);
+ labFlangeWet.gain.setTargetAtTime($('flangerOn').checked?+$('flangerDepth').value/100*.65:0,now,.04);
+ labFlangeLfo.frequency.setTargetAtTime(.08+(+$('flangerDepth').value/100)*.9,now,.04);
+}
+\nfunction connectGraph(){
  source=ctx.createMediaStreamSource(stream);
  inputGain=ctx.createGain();driveHighpass=ctx.createBiquadFilter();driveHighpass.type='highpass';driveHighpass.frequency.value=105;driveHighpass.Q.value=.707;
  drivePreGain=ctx.createGain();shaper=ctx.createWaveShaper();shaper.oversample='4x';driveToneFilter=ctx.createBiquadFilter();driveToneFilter.type='lowpass';driveToneFilter.frequency.value=6500;driveLevel=ctx.createGain();
@@ -26,7 +64,7 @@ function connectGraph(){
  filter.connect(delayNode);delayNode.connect(delayFeedback);delayFeedback.connect(delayNode);delayNode.connect(delayWet);
  filter.connect(convolver);convolver.connect(reverbWet);
  const sum=ctx.createGain();filter.connect(sum);delayWet.connect(sum);reverbWet.connect(sum);
- sum.connect(master);master.connect(analyser);master.connect(mediaDest);master.connect(monitorGain);monitorGain.connect(ctx.destination);
+ sum.connect(master);connectSoundLab();labOutput.connect(analyser);labOutput.connect(mediaDest);labOutput.connect(monitorGain);monitorGain.connect(ctx.destination);
  applyControls();
 }
 function applyControls(){
@@ -47,7 +85,7 @@ function applyControls(){
  filter.frequency.setTargetAtTime($('toneOn').checked?+$('tone').value/100*11500+250:20000,ctx.currentTime,.03);
  delayWet.gain.setTargetAtTime($('delayOn').checked?+$('delay').value/100*.65:0,ctx.currentTime,.03);
  reverbWet.gain.setTargetAtTime($('reverbOn').checked?+$('reverb').value/100*.65:0,ctx.currentTime,.03);
- master.gain.setTargetAtTime(+$('master').value/100,ctx.currentTime,.03);
+ master.gain.setTargetAtTime(+$('master').value/100,ctx.currentTime,.03);\n applySoundLab();
  monitorGain.gain.setTargetAtTime($('monitor').checked?1:0,ctx.currentTime,.03);
 }
 function updateLabels(){['gain','drive','tone','reverb','delay','master','odTone','odLevel','distAmount','distTone','distLevel'].forEach(id=>$(id+'Val').textContent=$(''+id).value+'%');applyControls()}
@@ -151,3 +189,28 @@ $('metroBtn').addEventListener('click',()=>{
  $('metroBtn').textContent='Ⅱ Stop metronome';$('metroBtn').classList.add('active');$('metroStatus').textContent='Ticking at '+$('bpm').value+' BPM';
 });
 $('bpm').addEventListener('change',()=>{if(metroTimer){clearInterval(metroTimer);metroTimer=setInterval(metroClick,60000/+$('bpm').value);$('metroStatus').textContent='Ticking at '+$('bpm').value+' BPM'}});
+\n
+/* Sound Lab controls */
+['gateOn','cabOn','compOn','chorusOn','phaserOn','flangerOn','gateThreshold','cabType','compAmount','chorusDepth','phaserRate','flangerDepth'].forEach(id=>{
+ const node=$(id);node.addEventListener('input',()=>{const out=$(id+'Val');if(out)out.textContent=id==='gateThreshold'?node.value+' dB':id==='cabType'?node.selectedOptions[0].textContent:node.value+'%';applySoundLab()});
+});
+$('toneGenerate').addEventListener('click',()=>{
+ const q=$('tonePrompt').value.toLowerCase().trim();
+ if(!q){$('toneStatus').textContent='Describe the sound first.';return}
+ const dark=/dark|djent|metal|heavy|symphonic|skillet|aggressive/.test(q),clean=/clean|crystal|bright|acoustic/.test(q),ambient=/ambient|dream|space|wide|ethereal/.test(q),crunch=/crunch|classic|rock|warm/.test(q);
+ const set=(id,v)=>{ $(id).value=v;const out=$(id+'Val');if(out)out.textContent=id==='gateThreshold'?v+' dB':v+'%'; };
+ if(dark){set('gain',112);set('master',58);set('drive',18);set('distAmount',78);set('distTone',48);set('distLevel',76);$('overdriveOn').checked=false;$('distortionOn').checked=true;$('gateOn').checked=true;set('gateThreshold',-43);$('cabOn').checked=true;$('cabType').value='modern';$('compOn').checked=true;set('compAmount',54);$('reverbOn').checked=true;set('reverb',18);$('delayOn').checked=false;$('chorusOn').checked=false;$('phaserOn').checked=false;$('flangerOn').checked=false;}
+ else if(clean){set('gain',95);set('master',68);set('tone',82);$('distortionOn').checked=false;$('overdriveOn').checked=false;$('cabOn').checked=true;$('cabType').value='bright';$('compOn').checked=true;set('compAmount',24);$('chorusOn').checked=false;}
+ else if(ambient){set('master',62);set('tone',70);$('cabOn').checked=true;$('cabType').value='open';$('reverbOn').checked=true;set('reverb',68);$('delayOn').checked=true;set('delay',45);$('chorusOn').checked=true;set('chorusDepth',58);$('phaserOn').checked=true;set('phaserRate',22);}
+ else if(crunch){set('gain',108);set('drive',46);$('overdriveOn').checked=true;$('distortionOn').checked=false;$('cabOn').checked=true;$('cabType').value='vintage';$('compOn').checked=true;set('compAmount',35);$('reverbOn').checked=true;set('reverb',15);}
+ else{$('toneStatus').textContent='Try dark metal, clean, ambient, or classic rock.';return;}
+ updateLabels();applySoundLab();$('toneStatus').textContent='Tone built locally. Tweak it, then save it as a preset.';
+});
+$('exportPresets').addEventListener('click',()=>{const custom=JSON.parse(localStorage.getItem('amphoria-presets')||'{}');const blob=new Blob([JSON.stringify({app:'AMPHORIA',version:1,presets:custom},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='amphoria-presets.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('exchangeStatus').textContent='Preset file exported.'});
+$('importPresets').addEventListener('click',()=>$('presetFile').click());
+$('presetFile').addEventListener('change',async()=>{const file=$('presetFile').files[0];if(!file)return;try{const data=JSON.parse(await file.text()),incoming=data.presets||data;if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw new Error('Invalid preset file');const custom=JSON.parse(localStorage.getItem('amphoria-presets')||'{}');Object.entries(incoming).forEach(([name,p])=>{if(p&&typeof p==='object')custom[name]=p});localStorage.setItem('amphoria-presets',JSON.stringify(custom));$('exchangeStatus').textContent='Imported '+Object.keys(incoming).length+' preset(s). Reload to refresh the preset list.';}catch(e){$('exchangeStatus').textContent='Import failed: '+e.message;} $('presetFile').value='';});
+function labAutoCorrelate(buf,sr){let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);if(rms<.012)return -1;let best=-1,bestCorr=0;for(let lag=40;lag<buf.length/2;lag++){let corr=0;for(let i=0;i<buf.length/2;i++)corr+=buf[i]*buf[i+lag];corr/=buf.length/2;if(corr>bestCorr){bestCorr=corr;best=lag;}if(corr<bestCorr*.85&&best>0)break;}return best>0?sr/best:-1;}
+let labRAF=0;
+function drawSoundLab(){if(!ctx||!analyser)return;const can=$('spectrumCanvas'),g=can.getContext('2d'),w=can.width=Math.max(1,Math.floor(can.clientWidth*devicePixelRatio)),h=can.height=Math.max(1,Math.floor(can.clientHeight*devicePixelRatio)),freq=new Uint8Array(analyser.frequencyBinCount),time=new Float32Array(analyser.fftSize);analyser.getByteFrequencyData(freq);analyser.getFloatTimeDomainData(time);g.clearRect(0,0,w,h);for(let i=0;i<64;i++){const v=freq[Math.floor(i/64*freq.length)]/255,bh=v*h*.94;g.fillStyle='#e9a83b';g.fillRect(i*w/64,h-bh,Math.max(1,w/64-2),bh);}const hz=labAutoCorrelate(time,ctx.sampleRate);if(hz>0&&hz<1400){const midi=Math.round(69+12*Math.log2(hz/440)),target=440*Math.pow(2,(midi-69)/12),names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],note=names[(midi%12+12)%12]+(Math.floor(midi/12)-1),cents=Math.round(1200*Math.log2(hz/target));$('tunerNote').textContent=note;$('tunerHz').textContent=hz.toFixed(1)+' Hz';$('tunerCents').textContent=(cents>0?'+':'')+cents+'¢';$('tunerNeedle').style.left=Math.max(2,Math.min(98,50+cents/50*45))+'%';}else{$('tunerNote').textContent='--';$('tunerHz').textContent='Play a clear note';$('tunerCents').textContent='0¢';$('tunerNeedle').style.left='50%';}labRAF=requestAnimationFrame(drawSoundLab);}
+$('startBtn').addEventListener('click',()=>{const wait=()=>{if(ctx&&analyser){cancelAnimationFrame(labRAF);drawSoundLab();}else if(!ctx)setTimeout(wait,100);};setTimeout(wait,250);});
+$('stopBtn').addEventListener('click',()=>{cancelAnimationFrame(labRAF);$('tunerNote').textContent='--';$('tunerHz').textContent='Start engine to tune';$('tunerCents').textContent='0¢';const can=$('spectrumCanvas'),g=can.getContext('2d');g.clearRect(0,0,can.width,can.height);});

@@ -18,7 +18,7 @@
     <nav class="side-nav">
       <a class="nav-link active" href="#studio"><span>◫</span> Studio <i>01</i></a>
       <a class="nav-link" href="#pedals"><span>▦</span> Pedalboard <i>02</i></a>
-      <a class="nav-link" href="#tools"><span>✧</span> Presets & tools <i>03</i></a>
+      <a class="nav-link" href="#lab"><span>⌁</span> Sound Lab <i>04</i></a>\n      <a class="nav-link" href="#tools"><span>✧</span> Presets & tools <i>03</i></a>
       <a class="nav-link" href="#recorder"><span>◉</span> Recordings <i>04</i></a>
     </nav>
     <div class="sidebar-spacer"></div>
@@ -77,8 +77,27 @@
       <div class="pedal-footnote"><span>✳</span> Toggle any pedal to activate it. Your signal flows left to right.</div>
     </section>
 
+
+    <section class="panel advanced-panel" id="lab">
+      <div class="panel-heading"><div class="heading-left"><span class="step">04</span><div><h2>THE SOUND LAB</h2><p>Shape the signal beyond the basic pedalboard.</p></div></div><span class="live-chip">ADVANCED FX</span></div>
+      <div class="advanced-grid">
+        <article class="fx-card"><div class="fx-head"><b>NOISE GATE</b><label class="fx-toggle"><input id="gateOn" type="checkbox"><span></span></label></div><p>Reduce quiet background noise between notes.</p><label>THRESHOLD <output id="gateThresholdVal">-42 dB</output></label><input id="gateThreshold" type="range" min="-70" max="-20" value="-42"></article>
+        <article class="fx-card"><div class="fx-head"><b>CABINET SIM</b><label class="fx-toggle"><input id="cabOn" type="checkbox" checked><span></span></label></div><p>Speaker-style shaping for a more amp-like tone.</p><label>CABINET <output id="cabTypeVal">Vintage 4×12</output></label><select id="cabType"><option value="vintage">Vintage 4×12</option><option value="modern">Modern 4×12</option><option value="open">Open-back 2×12</option><option value="bright">Bright 1×12</option></select></article>
+        <article class="fx-card"><div class="fx-head"><b>COMPRESSOR</b><label class="fx-toggle"><input id="compOn" type="checkbox"><span></span></label></div><p>Control peaks and even out your playing.</p><label>AMOUNT <output id="compAmountVal">45%</output></label><input id="compAmount" type="range" min="0" max="100" value="45"></article>
+        <article class="fx-card"><div class="fx-head"><b>CHORUS</b><label class="fx-toggle"><input id="chorusOn" type="checkbox"><span></span></label></div><p>Wide, shimmering double-tracked texture.</p><label>DEPTH <output id="chorusDepthVal">35%</output></label><input id="chorusDepth" type="range" min="0" max="100" value="35"></article>
+        <article class="fx-card"><div class="fx-head"><b>PHASER</b><label class="fx-toggle"><input id="phaserOn" type="checkbox"><span></span></label></div><p>Moving, sweeping filter color.</p><label>RATE <output id="phaserRateVal">35%</output></label><input id="phaserRate" type="range" min="0" max="100" value="35"></article>
+        <article class="fx-card"><div class="fx-head"><b>FLANGER</b><label class="fx-toggle"><input id="flangerOn" type="checkbox"><span></span></label></div><p>Metallic jet-like movement and resonance.</p><label>DEPTH <output id="flangerDepthVal">25%</output></label><input id="flangerDepth" type="range" min="0" max="100" value="25"></article>
+      </div>
+      <div class="lab-bottom">
+        <div class="lab-tool"><div class="tool-title"><strong>AI TONE ASSISTANT</strong><span class="tool-icon">✧</span></div><p>Describe a sound. The local tone assistant maps it to your controls. No cloud AI required.</p><div class="inputrow"><input id="tonePrompt" type="text" placeholder="e.g. dark symphonic metal, huge and tight"><button id="toneGenerate">Build tone ↗</button></div><small class="tool-status" id="toneStatus">Ready for your description.</small></div>
+        <div class="lab-tool"><div class="tool-title"><strong>ADVANCED TUNER</strong><span class="tool-icon">♩</span></div><div class="tuner-readout"><strong id="tunerNote">--</strong><span id="tunerHz">Start engine to tune</span><b id="tunerCents">0¢</b></div><div class="tuner-meter"><span id="tunerNeedle"></span></div><small class="tool-status">Play one string at a time. Standard tuning reference: A4 = 440 Hz.</small></div>
+        <div class="lab-tool"><div class="tool-title"><strong>SPECTRUM ANALYZER</strong><span class="tool-icon">▥</span></div><canvas id="spectrumCanvas" class="spectrum-canvas"></canvas><small class="tool-status">Live frequency energy across the signal.</small></div>
+        <div class="lab-tool"><div class="tool-title"><strong>PRESET EXCHANGE</strong><span class="tool-icon">⇄</span></div><p>Move your custom tones between browsers.</p><div class="inputrow"><button id="exportPresets">Export JSON ↓</button><button id="importPresets">Import JSON ↑</button><input id="presetFile" type="file" accept="application/json,.json" hidden></div><small class="tool-status" id="exchangeStatus">Your presets stay on this device until exported.</small></div>
+      </div>
+    </section>
+
     <section class="panel utility-panel" id="tools">
-      <div class="panel-heading"><div class="heading-left"><span class="step">04</span><div><h2>STUDIO EXTRAS</h2><p>Little tools. Big ideas.</p></div></div><span class="live-chip">CREATIVE TOOLS</span></div>
+      <div class="panel-heading"><div class="heading-left"><span class="step">05</span><div><h2>STUDIO EXTRAS</h2><p>Little tools. Big ideas.</p></div></div><span class="live-chip">CREATIVE TOOLS</span></div>
       <div class="tools-grid">
         <div class="tool-card"><div class="tool-title"><strong>PRESET LIBRARY</strong><span class="tool-icon">✳</span></div><p>Pick a starting point for your next sound.</p><div class="inputrow"><select id="presetSelect" aria-label="Sound preset"><option value="clean">Crystal Clean</option><option value="crunch">Classic Crunch</option><option value="metal">Modern Metal</option><option value="ambient">Dreamy Ambient</option></select><button id="loadPresetBtn">Load preset ↗</button></div><button id="savePresetBtn" class="subtle-btn">＋ Save current preset</button><small id="presetStatus" class="tool-status">Presets stay in this browser.</small></div>
         <div class="tool-card"><div class="tool-title"><strong>METRONOME</strong><span class="tool-icon">◷</span></div><p>Lock into the groove and keep your timing tight.</p><div class="bpm-row"><label for="bpm">TEMPO</label><output id="bpmVal">100</output><span>BPM</span></div><input id="bpm" type="range" min="40" max="240" value="100"><button id="metroBtn" class="subtle-btn">▶ Start metronome</button><small id="metroStatus" class="tool-status">Metronome ready</small></div>
@@ -86,7 +105,7 @@
     </section>
 
     <section class="panel recorder-panel" id="recorder">
-      <div class="panel-heading"><div class="heading-left"><span class="step">05</span><div><h2>CAPTURE THE MOMENT</h2><p>Record a riff before it disappears.</p></div></div><span class="live-chip">LOOPER / RECORDER</span></div>
+      <div class="panel-heading"><div class="heading-left"><span class="step">06</span><div><h2>CAPTURE THE MOMENT</h2><p>Record a riff before it disappears.</p></div></div><span class="live-chip">LOOPER / RECORDER</span></div>
       <div class="recorder-grid"><div><div class="timer" id="timer">00:00.0</div><div class="wave"><canvas id="scope"></canvas></div></div><div class="transport"><button class="primary" id="recordBtn" disabled>● Record</button><button id="stopRecBtn" disabled>■ Stop recording</button><button id="playBtn" disabled>▶ Play last take</button><button id="loopBtn" disabled>↻ Repeat: Off</button><button id="stopPlayBtn" disabled>Stop playback</button></div></div>
       <div class="clips" id="clips"><div class="hint">Your recordings will appear here.</div></div>
       <div class="recorder-note">Live monitoring can be muted independently. Recording still captures the processed signal.</div>
@@ -94,6 +113,6 @@
     <footer class="main-footer"><span>AMPHORIA STUDIO</span><span>MADE FOR LOUD IDEAS <b>✳</b></span><span>LOCAL AUDIO · NO UPLOADS</span></footer>
   </main>
 </div>
-<script src="./app.js" defer></script>
+<script src="./app.js" defer></script><script src="./advanced.js" defer></script>
 </body>
 </html>

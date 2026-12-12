@@ -164,3 +164,10 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
   .main-area {display:flex;flex-direction:column;overflow:visible}
   .main-area>[data-page-section] {display:block}
 }
+
+@media (min-width:901px) {
+ body[data-page="studio"] .main-area {grid-template-rows:32px 76px minmax(0,1fr)}
+ body[data-page="studio"] .signal-flow {grid-row:2;height:auto;align-self:stretch}
+ body[data-page="studio"] .input-panel,
+ body[data-page="studio"] .amp-panel {grid-row:3;height:auto;align-self:stretch}
+}

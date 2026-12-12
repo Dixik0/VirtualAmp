@@ -131,7 +131,6 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
   body[data-page="studio"] .main-area>[data-page-section="studio"],
   body[data-page="pedalboard"] .main-area>[data-page-section="pedalboard"],
   body[data-page="lab"] .main-area>[data-page-section="lab"],
-  body[data-page="tools"] .main-area>[data-page-section="tools"],
   body[data-page="recordings"] .main-area>[data-page-section="recordings"] {display:block}
   body[data-page="studio"] .signal-flow {grid-column:1/-1;grid-row:2;align-self:start;height:76px;padding:9px 13px}
   body[data-page="studio"] .input-panel {grid-column:1/7;grid-row:2;align-self:end;height:calc(100% - 86px);padding:16px}
@@ -151,9 +150,6 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
   body[data-page="lab"] .lab-bottom.soundlab-tools-grid {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px;margin-top:10px}
   body[data-page="lab"] .lab-tool {padding:12px}
   body[data-page="lab"] .spectrum-canvas {height:70px}
-  body[data-page="tools"] .utility-panel {grid-column:2/12;grid-row:2;align-self:start;padding:18px}
-  body[data-page="tools"] .tools-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  body[data-page="tools"] .tool-card {padding:18px;min-height:210px}
   body[data-page="recordings"] .recorder-panel {grid-column:1/-1;grid-row:2;align-self:start;padding:18px}
   body[data-page="recordings"] .recorder-grid {grid-template-columns:minmax(250px,.7fr) minmax(400px,1.3fr);gap:20px}
   body[data-page="recordings"] .wave {height:110px}
@@ -170,4 +166,27 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
  body[data-page="studio"] .signal-flow {grid-row:2;height:auto;align-self:stretch}
  body[data-page="studio"] .input-panel,
  body[data-page="studio"] .amp-panel {grid-row:3;height:auto;align-self:stretch}
+}
+
+/* AMPHORIA 6.1 · Studio home includes presets and tools */
+@media (min-width:901px) {
+ body[data-page="studio"] .main-area {grid-template-rows:32px 76px minmax(0,1fr) 178px}
+ body[data-page="studio"] .signal-flow {grid-row:2;grid-column:1/-1}
+ body[data-page="studio"] .input-panel {grid-row:3;grid-column:1/7}
+ body[data-page="studio"] .amp-panel {grid-row:3;grid-column:7/-1}
+ body[data-page="studio"] .utility-panel {grid-row:4;grid-column:1/-1;display:block!important;overflow:hidden;padding:10px 13px}
+ body[data-page="studio"] .utility-panel .panel-heading {margin-bottom:7px}
+ body[data-page="studio"] .utility-panel .panel-heading p {display:none}
+ body[data-page="studio"] .utility-panel .tools-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body[data-page="studio"] .utility-panel .tool-card {padding:10px 12px;min-height:0;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
+ body[data-page="studio"] .utility-panel .tool-card>p,
+ body[data-page="studio"] .utility-panel .tool-card .tool-status {display:none}
+ body[data-page="studio"] .utility-panel .tool-card .tool-title {grid-column:1/-1;margin-bottom:3px}
+ body[data-page="studio"] .utility-panel .tool-card .inputrow {grid-column:1/-1}
+ body[data-page="studio"] .utility-panel .tool-card .bpm-row {grid-column:1}
+ body[data-page="studio"] .utility-panel .tool-card>input {grid-column:1/-1}
+ body[data-page="studio"] .utility-panel .tool-card>.subtle-btn {grid-column:2;grid-row:2}
+}
+@media (max-width:900px) {
+ body[data-page="studio"] .utility-panel {display:block}
 }

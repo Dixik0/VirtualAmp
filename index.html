@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=4.0">
 </head>
 <body>
 <div class="workspace">
@@ -42,7 +42,7 @@
       <div class="welcome-stamp"><span>AMPHORIA</span><b>∞</b><small>PLAY LOUD<br>STAY CREATIVE</small></div>
     </section>
 
-    <section class="panel input-panel" aria-label="Audio input">
+    <section class="signal-flow panel" aria-label="Signal routing"><div class="flow-head"><span>ROUTING MATRIX</span><b>LIVE SIGNAL PATH</b><span class="flow-live"><i></i> LOCAL</span></div><div class="flow-track"><div class="flow-node input-node"><small>INPUT</small><strong>GUITAR IN</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 01</small><strong>GAIN</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 02</small><strong>MODULATION</strong></div><span class="flow-wire"></span><div class="flow-node"><small>STAGE 03</small><strong>SPACE FX</strong></div><span class="flow-wire"></span><div class="flow-node output-node"><small>OUTPUT</small><strong>MASTER OUT</strong></div></div></section>\n    <section class="panel input-panel" aria-label="Audio input">
       <div class="panel-heading"><div class="heading-left"><span class="step">01</span><div><h2>INPUT SIGNAL</h2><p>Get your guitar into the chain</p></div></div><span class="live-chip"><span></span> INPUT STAGE</span></div>
       <div class="input-main">
         <div class="input-device"><label for="deviceSelect">AUDIO SOURCE</label><select id="deviceSelect" aria-label="Microphone"><option value="">Default microphone</option></select></div>
@@ -114,6 +114,6 @@
     <footer class="main-footer"><span>AMPHORIA STUDIO</span><span>MADE FOR LOUD IDEAS <b>✳</b></span><span>LOCAL AUDIO · NO UPLOADS</span></footer>
   </main>
 </div>
-<script src="./app.js" defer></script><script src="./advanced.js" defer></script>
+<script src="./app.js?v=4.0" defer></script><script src="./advanced.js?v=4.0" defer></script>
 </body>
 </html>

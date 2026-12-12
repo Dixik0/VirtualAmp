@@ -27,6 +27,20 @@
         <div class="mini-control"><label for="gain">Input gain <output id="gainVal">100%</output></label><input id="gain" type="range" min="0" max="200" value="100"></div>
         <div class="mini-control"><label for="master">Master <output id="masterVal">70%</output></label><input id="master" type="range" min="0" max="100" value="70"></div>
       </div>
+      <div class="latency-panel">
+        <div class="latency-heading"><div><strong>AUDIO LATENCY</strong><small>Настройка задержки самого аудиодвижка</small></div><span class="latency-pill">ENGINE</span></div>
+        <div class="latency-controls">
+          <label class="latency-select-label" for="latencyMode">Engine mode
+            <select id="latencyMode">
+              <option value="interactive">Low latency · Interactive</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="playback">Stable · Playback</option>
+            </select>
+          </label>
+          <div class="latency-readout"><span>Browser estimate</span><strong id="latencyValue">-- ms</strong></div>
+        </div>
+        <p class="latency-note" id="latencyNote">Запусти движок, чтобы увидеть доступные показатели. Задержка Bluetooth сюда не входит.</p>
+      </div>
       <div class="live-audio">
         <div><strong>Live audio</strong><small>Слышать обработанную гитару в наушниках</small></div>
         <label class="switch-wrap"><input class="switch" id="monitor" type="checkbox" checked><span class="switch-ui"></span></label>

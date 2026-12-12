@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=6.0">
+<link rel="stylesheet" href="./styles.css?v=6.1">
 </head>
 <body>
 <div class="workspace">
@@ -18,8 +18,7 @@
     <nav class="side-nav">
       <a class="nav-link active" href="#studio" data-page="studio"><span>◫</span> Studio <i>01</i></a>
       <a class="nav-link" href="#pedals" data-page="pedalboard"><span>▦</span> Pedalboard <i>02</i></a>
-      <a class="nav-link" href="#lab" data-page="lab"><span>⌁</span> Sound Lab <i>04</i></a>
-      <a class="nav-link" href="#tools" data-page="tools"><span>✧</span> Presets & tools <i>03</i></a>
+      <a class="nav-link" href="#lab" data-page="lab"><span>⌁</span> Sound Lab <i>03</i></a>
       <a class="nav-link" href="#recorder" data-page="recordings"><span>◉</span> Recordings <i>04</i></a>
     </nav>
     <div class="sidebar-spacer"></div>
@@ -67,6 +66,14 @@
       </div>
     </section>
 
+    <section data-page-section="studio" class="panel utility-panel" id="tools">
+      <div class="panel-heading"><div class="heading-left"><span class="step">05</span><div><h2>STUDIO EXTRAS</h2><p>Little tools. Big ideas.</p></div></div><span class="live-chip">CREATIVE TOOLS</span></div>
+      <div class="tools-grid">
+        <div class="tool-card"><div class="tool-title"><strong>PRESET LIBRARY</strong><span class="tool-icon">✳</span></div><p>Pick a starting point for your next sound.</p><div class="inputrow"><select id="presetSelect" aria-label="Sound preset"><option value="clean">Crystal Clean</option><option value="crunch">Classic Crunch</option><option value="metal">Modern Metal</option><option value="ambient">Dreamy Ambient</option></select><button id="loadPresetBtn">Load preset ↗</button></div><button id="savePresetBtn" class="subtle-btn">＋ Save current preset</button><small id="presetStatus" class="tool-status">Presets stay in this browser.</small></div>
+        <div class="tool-card"><div class="tool-title"><strong>METRONOME</strong><span class="tool-icon">◷</span></div><p>Lock into the groove and keep your timing tight.</p><div class="bpm-row"><label for="bpm">TEMPO</label><output id="bpmVal">100</output><span>BPM</span></div><input id="bpm" type="range" min="40" max="240" value="100"><button id="metroBtn" class="subtle-btn">▶ Start metronome</button><small id="metroStatus" class="tool-status">Metronome ready</small></div>
+      </div>
+    </section>
+
     <section data-page-section="pedalboard" class="panel pedal-section" id="pedals">
       <div class="panel-heading"><div class="heading-left"><span class="step">03</span><div><h2>YOUR PEDALBOARD</h2><p>Click on. Dial in. Find your sound.</p></div></div><span class="live-chip">SIGNAL CHAIN <b>05</b></span></div>
       <div class="pedalboard">
@@ -98,13 +105,7 @@
       </div>
     </section>
 
-    <section data-page-section="tools" class="panel utility-panel" id="tools">
-      <div class="panel-heading"><div class="heading-left"><span class="step">05</span><div><h2>STUDIO EXTRAS</h2><p>Little tools. Big ideas.</p></div></div><span class="live-chip">CREATIVE TOOLS</span></div>
-      <div class="tools-grid">
-        <div class="tool-card"><div class="tool-title"><strong>PRESET LIBRARY</strong><span class="tool-icon">✳</span></div><p>Pick a starting point for your next sound.</p><div class="inputrow"><select id="presetSelect" aria-label="Sound preset"><option value="clean">Crystal Clean</option><option value="crunch">Classic Crunch</option><option value="metal">Modern Metal</option><option value="ambient">Dreamy Ambient</option></select><button id="loadPresetBtn">Load preset ↗</button></div><button id="savePresetBtn" class="subtle-btn">＋ Save current preset</button><small id="presetStatus" class="tool-status">Presets stay in this browser.</small></div>
-        <div class="tool-card"><div class="tool-title"><strong>METRONOME</strong><span class="tool-icon">◷</span></div><p>Lock into the groove and keep your timing tight.</p><div class="bpm-row"><label for="bpm">TEMPO</label><output id="bpmVal">100</output><span>BPM</span></div><input id="bpm" type="range" min="40" max="240" value="100"><button id="metroBtn" class="subtle-btn">▶ Start metronome</button><small id="metroStatus" class="tool-status">Metronome ready</small></div>
-      </div>
-    </section>
+
 
     <section data-page-section="recordings" class="panel recorder-panel" id="recorder">
       <div class="panel-heading"><div class="heading-left"><span class="step">06</span><div><h2>CAPTURE THE MOMENT</h2><p>Record a riff before it disappears.</p></div></div><span class="live-chip">LOOPER / RECORDER</span></div>

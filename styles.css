@@ -190,3 +190,27 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
 @media (max-width:900px) {
  body[data-page="studio"] .utility-panel {display:block}
 }
+
+
+/* AMPHORIA 6.2 · Recorder docked in the unused Studio input bay */
+@media (min-width:901px) {
+ body[data-page="studio"] .input-panel {display:flex;flex-direction:column;min-height:0}
+ body[data-page="studio"] .input-panel .recorder-panel {
+  display:block!important; flex:1; min-height:0; margin:18px 0 0; padding:13px 0 0;
+  border:0; border-top:1px solid #30343d; border-radius:0; background:transparent;
+  box-shadow:none; overflow:auto;
+ }
+ body[data-page="studio"] .input-panel .recorder-panel .panel-heading {margin-bottom:9px}
+ body[data-page="studio"] .input-panel .recorder-panel .panel-heading p {display:none}
+ body[data-page="studio"] .input-panel .recorder-grid {grid-template-columns:minmax(120px,.75fr) minmax(180px,1.25fr);gap:12px}
+ body[data-page="studio"] .input-panel .timer {font-size:24px;margin-bottom:6px}
+ body[data-page="studio"] .input-panel .wave {height:48px}
+ body[data-page="studio"] .input-panel .transport {gap:6px}
+ body[data-page="studio"] .input-panel .transport button {flex:1 1 105px;padding:8px;font-size:9px}
+ body[data-page="studio"] .input-panel .clips {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+ body[data-page="studio"] .input-panel .clip {padding:6px 8px}
+ body[data-page="studio"] .input-panel .recorder-note {margin-top:7px}
+}
+@media (max-width:900px) {
+ .input-panel .recorder-panel {display:block!important;margin-top:18px}
+}

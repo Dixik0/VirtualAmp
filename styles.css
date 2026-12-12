@@ -239,3 +239,6 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
 .pedal-phaser {background:linear-gradient(145deg,#b7a0c6,#685476)!important}
 .pedal-flanger {background:linear-gradient(145deg,#9baec7,#4b607d)!important}
 @media (max-width:900px) {body[data-page="studio"] .pedal-section {display:block!important}}
+
+/* AMPHORIA 6.4 · cache-busted companion rules */
+.pedal-gate{background:linear-gradient(145deg,#b7b9a8,#656a5a)!important}.pedal-comp{background:linear-gradient(145deg,#d0b18a,#786047)!important}.pedal-chorus{background:linear-gradient(145deg,#8fb4b0,#456d69)!important}.pedal-phaser{background:linear-gradient(145deg,#b7a0c6,#685476)!important}.pedal-flanger{background:linear-gradient(145deg,#9baec7,#4b607d)!important}

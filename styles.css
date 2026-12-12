@@ -108,3 +108,59 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
 @media (max-width:1100px) {
   html,body { height:auto;overflow:auto; }
 }
+
+
+/* AMPHORIA 6.0 · true multi-page workstation */
+@media (min-width: 901px) {
+  html,body {height:100%;overflow:hidden}
+  .workspace {height:100vh;min-height:0}
+  .sidebar {position:relative;inset:auto;width:100%;height:54px;min-height:54px;padding:0 16px;flex-direction:row;align-items:center;background:linear-gradient(#343539,#202125);border:0;border-bottom:2px solid #090a0b}
+  .brand {padding:0 14px 0 0;border-right:1px solid #555;gap:9px}
+  .brand-mark {width:29px;height:29px;border-radius:4px;font-size:19px}
+  .brand-name {font-size:12px}
+  .brand-name small {font-size:7px}
+  .side-label,.sidebar-spacer,.side-engine,.sidebar-foot {display:none}
+  .side-nav {display:flex;align-items:center;gap:4px;margin-left:13px}
+  .nav-link {height:32px;padding:0 12px;border-radius:3px;font-size:10px;white-space:nowrap}
+  .nav-link>span {font-size:13px}
+  .nav-link i {font-size:8px}
+  .main-area {height:calc(100vh - 54px);max-width:none;margin:0;padding:9px 12px 12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:32px 1fr;gap:9px;overflow:hidden;align-items:stretch}
+  .topbar {grid-column:1/-1;grid-row:1;height:32px;margin:0;padding:0 12px}
+  .welcome-row {display:none}
+  .main-area>[data-page-section] {display:none;min-width:0;min-height:0;margin:0;overflow:hidden}
+  body[data-page="studio"] .main-area>[data-page-section="studio"],
+  body[data-page="pedalboard"] .main-area>[data-page-section="pedalboard"],
+  body[data-page="lab"] .main-area>[data-page-section="lab"],
+  body[data-page="tools"] .main-area>[data-page-section="tools"],
+  body[data-page="recordings"] .main-area>[data-page-section="recordings"] {display:block}
+  body[data-page="studio"] .signal-flow {grid-column:1/-1;grid-row:2;align-self:start;height:76px;padding:9px 13px}
+  body[data-page="studio"] .input-panel {grid-column:1/7;grid-row:2;align-self:end;height:calc(100% - 86px);padding:16px}
+  body[data-page="studio"] .amp-panel {grid-column:7/-1;grid-row:2;align-self:end;height:calc(100% - 86px);padding:13px}
+  body[data-page="studio"] .amp-face {height:100%;display:flex;flex-direction:column}
+  body[data-page="studio"] .amp-grille {flex:1;min-height:90px}
+  body[data-page="pedalboard"] .pedal-section {grid-column:1/-1;grid-row:2;overflow:visible;padding:17px}
+  body[data-page="pedalboard"] .pedalboard {grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  body[data-page="pedalboard"] .pedal {min-height:330px;padding:17px 14px}
+  body[data-page="pedalboard"] .pedal-name {font-size:15px;margin-top:20px}
+  body[data-page="pedalboard"] .pedal-desc {font-size:10px}
+  body[data-page="pedalboard"] .pedal-knob {margin-top:22px}
+  body[data-page="pedalboard"] .compact-knob {margin-top:14px}
+  body[data-page="lab"] .advanced-panel {grid-column:1/-1;grid-row:2;padding:15px;overflow:visible}
+  body[data-page="lab"] .advanced-grid.soundlab-effects-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+  body[data-page="lab"] .fx-card {min-height:145px;padding:13px}
+  body[data-page="lab"] .lab-bottom.soundlab-tools-grid {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px;margin-top:10px}
+  body[data-page="lab"] .lab-tool {padding:12px}
+  body[data-page="lab"] .spectrum-canvas {height:70px}
+  body[data-page="tools"] .utility-panel {grid-column:2/12;grid-row:2;align-self:start;padding:18px}
+  body[data-page="tools"] .tools-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  body[data-page="tools"] .tool-card {padding:18px;min-height:210px}
+  body[data-page="recordings"] .recorder-panel {grid-column:1/-1;grid-row:2;align-self:start;padding:18px}
+  body[data-page="recordings"] .recorder-grid {grid-template-columns:minmax(250px,.7fr) minmax(400px,1.3fr);gap:20px}
+  body[data-page="recordings"] .wave {height:110px}
+  body[data-page="recordings"] .clips {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px) {
+  html,body {height:auto;overflow:auto}
+  .main-area {display:flex;flex-direction:column;overflow:visible}
+  .main-area>[data-page-section] {display:block}
+}

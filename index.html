@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AMPHORIA · Guitar Lab</title>
+<title>AMPHORIA · Pedalboard Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0d12;--panel:#141923;--panel2:#1a2230;--line:#273244;--muted:#8c9ab0;--text:#eef3fb;--accent:#9a7bff;--green:#54d6a0;--red:#ff637d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252044 0%,transparent 48%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
 button,input,select{font:inherit}button{border:1px solid var(--line);background:#202a39;color:var(--text);border-radius:11px;padding:10px 14px;cursor:pointer;transition:.15s}button:hover{border-color:#7663c7;transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#8568f4,#6048c9);border:0}.recording{background:#522433;border-color:#a9445d}.app{max-width:1120px;margin:auto;padding:26px 20px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#a88aff,#5944c4);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 30px #7759df44}.brand h1{font-size:18px;letter-spacing:2px;margin:0}.brand small{color:var(--muted)}.status{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#68758a}.dot.live{background:var(--green);box-shadow:0 0 12px #54d6a0aa}
 .layout{display:grid;grid-template-columns:1.35fr .9fr;gap:16px}.panel{background:linear-gradient(180deg,#171e29,#121720);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 45px #0003}.panel h2{font-size:14px;letter-spacing:.8px;text-transform:uppercase;margin:0 0 15px}.sub{color:var(--muted);font-size:12px;margin-top:-9px;margin-bottom:15px}.wide{grid-column:1/-1}.inputrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.inputrow select{flex:1;min-width:180px;background:#0d131c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.meter{height:9px;background:#080c12;border-radius:20px;overflow:hidden;margin:13px 0 5px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#55d6a0,#d3d66d,#ff667f);border-radius:20px;transition:width .08s}.meterlabels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.knob{background:#101620;border:1px solid #222e40;border-radius:14px;padding:13px}.knob label{display:flex;justify-content:space-between;color:#cbd5e4;font-size:12px;margin-bottom:8px}.knob output{color:#b9a7ff;font-variant-numeric:tabular-nums}.knob input{width:100%;accent-color:var(--accent)}.toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222b38}.toggle:last-child{border:0}.toggle small{display:block;color:var(--muted);margin-top:2px}.switch{accent-color:var(--accent);width:18px;height:18px}.transport{display:flex;gap:9px;flex-wrap:wrap}.timer{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:1px;margin:4px 0 14px}.wave{height:72px;background:#0b1119;border:1px solid #202b3b;border-radius:12px;overflow:hidden;position:relative}.wave canvas{width:100%;height:100%;display:block}.clips{display:grid;gap:8px;margin-top:12px}.clip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#101722;border:1px solid #273244;border-radius:11px}.clip small{color:var(--muted)}.clip button{padding:7px 10px}.hint{color:var(--muted);font-size:12px;margin-top:13px}.tag{display:inline-flex;padding:4px 8px;border-radius:7px;background:#2b2447;color:#c9bbff;font-size:11px}.footer{text-align:center;color:#69778b;font-size:11px;margin-top:18px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}.controls{grid-template-columns:repeat(2,1fr)}.app{padding:18px 12px 35px}.top{align-items:flex-start;flex-direction:column}}
+
+/* AMPHORIA pedalboard redesign */
+.studio{display:grid;gap:16px}.panel{padding:21px}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.section-head h2{margin-bottom:12px}.input-panel{background:linear-gradient(120deg,#191d2a,#121720)}.input-controls{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:17px}.mini-control label,.pedal-knob label{display:flex;justify-content:space-between;color:#cbd5e4;font-size:11px;letter-spacing:.7px;text-transform:uppercase;margin-bottom:8px}.mini-control output,.pedal-knob output{color:#fff;font-variant-numeric:tabular-nums}.mini-control input,.pedal-knob input{width:100%;accent-color:#e8e8ef}.live-audio{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);margin-top:18px;padding-top:15px}.live-audio>div{flex:1}.live-audio strong,.live-audio small{display:block}.live-audio small{color:var(--muted);font-size:12px;margin-top:3px}.live-state{font-size:10px;letter-spacing:1px;color:var(--green);font-weight:800;min-width:24px}.live-state.off{color:var(--muted)}.switch-wrap{position:relative;display:inline-flex}.switch-wrap .switch{position:absolute;opacity:0;width:1px;height:1px}.switch-ui{width:43px;height:24px;border-radius:20px;background:#333e50;display:block;position:relative;transition:.2s}.switch-ui:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}.switch-wrap input:checked+.switch-ui{background:#7359dc}.switch-wrap input:checked+.switch-ui:after{transform:translateX(19px)}.pedalboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.pedal{min-width:0;position:relative;overflow:hidden;border:1px solid #ffffff25;border-radius:15px;padding:14px 13px 12px;min-height:222px;box-shadow:inset 0 1px #ffffff24,0 12px 24px #0004}.pedal:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff16,transparent 42%);pointer-events:none}.pedal-drive{background:linear-gradient(155deg,#a74d42,#612b32)}.pedal-tone{background:linear-gradient(155deg,#467b86,#23434f)}.pedal-delay{background:linear-gradient(155deg,#7770bd,#39355f)}.pedal-reverb{background:linear-gradient(155deg,#6b9b76,#315943)}.pedal-top{display:flex;align-items:center;justify-content:space-between;position:relative}.pedal-type{font-size:9px;letter-spacing:1.4px;font-weight:800;color:#ffffffb8}.pedal-power{position:relative;width:31px;height:17px}.pedal-power input{position:absolute;opacity:0;width:1px;height:1px}.pedal-power span{display:block;width:31px;height:17px;border-radius:20px;background:#161a24a8;border:1px solid #ffffff55}.pedal-power span:after{content:"";display:block;width:11px;height:11px;border-radius:50%;background:#aab1bd;margin:2px;transition:.18s}.pedal-power input:checked+span{background:#202b29}.pedal-power input:checked+span:after{transform:translateX(13px);background:#8affc5;box-shadow:0 0 9px #8affc5}.pedal-name{font-size:18px;font-weight:900;letter-spacing:1.2px;margin-top:13px;position:relative}.pedal-desc{font-size:10px;color:#ffffffb8;margin-top:2px;position:relative}.pedal-knob{margin-top:19px;position:relative}.pedal-knob input{accent-color:#fff}.footswitch{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:13px}.foot-led{width:6px;height:6px;border-radius:50%;background:#ffffff55;box-shadow:0 0 0 3px #0002}.pedal:has(.pedal-power input:checked) .foot-led{background:#9dffc6;box-shadow:0 0 10px #9dffc6}.foot-button{width:23px;height:23px;border-radius:50%;border:2px solid #ffffff99;background:linear-gradient(145deg,#ffffff55,#0005);box-shadow:0 3px 0 #0005}.recorder-grid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(250px,1fr);gap:20px;align-items:center}.timer{margin:0 0 12px}.transport{display:flex;gap:8px;flex-wrap:wrap}.transport button{flex:1 1 130px}.wave{height:66px}.meter{margin-top:17px}
+@media(max-width:850px){.pedalboard{grid-template-columns:repeat(2,minmax(0,1fr))}.recorder-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.pedalboard{grid-template-columns:1fr 1fr;gap:9px}.pedal{padding:12px 10px;min-height:210px}.pedal-name{font-size:15px}.panel{padding:15px}.input-controls{gap:12px}}
+
 </style>
 </head>
 <body>
@@ -19,54 +25,72 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
     <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Audio engine stopped</span></div>
   </header>
 
-  <main class="layout">
-    <section class="panel">
-      <h2>🎙 Input & monitoring</h2>
-      <p class="sub">Choose your microphone, then start the audio engine.</p>
+  <main class="studio">
+    <section class="panel input-panel">
+      <div class="section-head"><div><h2>INPUT</h2><p class="sub">Подключение гитары через микрофон</p></div><span class="tag">AUDIO ENGINE</span></div>
       <div class="inputrow">
         <select id="deviceSelect" aria-label="Microphone"><option value="">Default microphone</option></select>
-        <button class="primary" id="startBtn">Start engine</button>
+        <button class="primary" id="startBtn">▶ Start engine</button>
         <button id="stopBtn" disabled>Stop</button>
       </div>
       <div class="meter"><span id="meterBar"></span></div>
-      <div class="meterlabels"><span>Input level</span><span id="levelText">-- dB</span></div>
-      <div class="controls">
-        <div class="knob"><label for="gain">Input gain <output id="gainVal">100%</output></label><input id="gain" type="range" min="0" max="200" value="100"></div>
-        <div class="knob"><label for="drive">Drive <output id="driveVal">0%</output></label><input id="drive" type="range" min="0" max="100" value="0"></div>
-        <div class="knob"><label for="tone">Tone <output id="toneVal">65%</output></label><input id="tone" type="range" min="0" max="100" value="65"></div>
-        <div class="knob"><label for="reverb">Reverb <output id="reverbVal">0%</output></label><input id="reverb" type="range" min="0" max="100" value="0"></div>
-        <div class="knob"><label for="delay">Delay <output id="delayVal">0%</output></label><input id="delay" type="range" min="0" max="100" value="0"></div>
-        <div class="knob"><label for="master">Master <output id="masterVal">70%</output></label><input id="master" type="range" min="0" max="100" value="70"></div>
+      <div class="meterlabels"><span>INPUT LEVEL</span><span id="levelText">-- dB</span></div>
+      <div class="input-controls">
+        <div class="mini-control"><label for="gain">Input gain <output id="gainVal">100%</output></label><input id="gain" type="range" min="0" max="200" value="100"></div>
+        <div class="mini-control"><label for="master">Master <output id="masterVal">70%</output></label><input id="master" type="range" min="0" max="100" value="70"></div>
       </div>
-      <div class="toggle"><div><strong>Monitor processed sound</strong><small>Hear the effects in your headphones</small></div><input class="switch" id="monitor" type="checkbox" checked></div>
-      <div class="hint">Tip: use headphones, not speakers, to prevent the microphone from picking up its own output.</div>
+      <div class="live-audio">
+        <div><strong>Live audio</strong><small>Слышать обработанную гитару в наушниках</small></div>
+        <label class="switch-wrap"><input class="switch" id="monitor" type="checkbox" checked><span class="switch-ui"></span></label>
+        <span class="live-state" id="liveState">ON</span>
+      </div>
     </section>
 
-    <section class="panel">
-      <h2>🎛 Effects rack</h2>
-      <p class="sub">Simple controls. Start subtle, then turn things up.</p>
-      <div class="toggle"><div><strong>Overdrive</strong><small>Warm, crunchy saturation</small></div><input class="switch" id="overdriveOn" type="checkbox"></div>
-      <div class="toggle"><div><strong>Reverb</strong><small>Adds room / hall ambience</small></div><input class="switch" id="reverbOn" type="checkbox"></div>
-      <div class="toggle"><div><strong>Delay</strong><small>Repeats the notes</small></div><input class="switch" id="delayOn" type="checkbox"></div>
-      <div class="toggle"><div><strong>Low-pass tone</strong><small>Darkens the guitar sound</small></div><input class="switch" id="toneOn" type="checkbox" checked></div>
-      <div style="margin-top:16px"><span class="tag">BROWSER AUDIO · LIVE PROCESSING</span></div>
-      <p class="hint">This is a first prototype. It is not a full amp/cabinet simulator yet.</p>
+    <section class="panel pedal-section">
+      <div class="section-head"><div><h2>PEDALBOARD</h2><p class="sub">Собери свою цепочку эффектов</p></div><span class="tag">4 EFFECTS</span></div>
+      <div class="pedalboard">
+        <article class="pedal pedal-drive">
+          <div class="pedal-top"><span class="pedal-type">GAIN / 01</span><label class="pedal-power"><input class="switch" id="overdriveOn" type="checkbox"><span></span></label></div>
+          <div class="pedal-name">OVERDRIVE</div><div class="pedal-desc">Warm · Crunch · Bite</div>
+          <div class="pedal-knob"><label for="drive">DRIVE <output id="driveVal">0%</output></label><input id="drive" type="range" min="0" max="100" value="0"></div>
+          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
+        </article>
+        <article class="pedal pedal-tone">
+          <div class="pedal-top"><span class="pedal-type">FILTER / 02</span><label class="pedal-power"><input class="switch" id="toneOn" type="checkbox" checked><span></span></label></div>
+          <div class="pedal-name">TONE</div><div class="pedal-desc">Bright ↔ Dark</div>
+          <div class="pedal-knob"><label for="tone">TONE <output id="toneVal">65%</output></label><input id="tone" type="range" min="0" max="100" value="65"></div>
+          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
+        </article>
+        <article class="pedal pedal-delay">
+          <div class="pedal-top"><span class="pedal-type">ECHO / 03</span><label class="pedal-power"><input class="switch" id="delayOn" type="checkbox"><span></span></label></div>
+          <div class="pedal-name">DELAY</div><div class="pedal-desc">Echo · Repeats</div>
+          <div class="pedal-knob"><label for="delay">MIX <output id="delayVal">0%</output></label><input id="delay" type="range" min="0" max="100" value="0"></div>
+          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
+        </article>
+        <article class="pedal pedal-reverb">
+          <div class="pedal-top"><span class="pedal-type">SPACE / 04</span><label class="pedal-power"><input class="switch" id="reverbOn" type="checkbox"><span></span></label></div>
+          <div class="pedal-name">REVERB</div><div class="pedal-desc">Room · Hall · Space</div>
+          <div class="pedal-knob"><label for="reverb">MIX <output id="reverbVal">0%</output></label><input id="reverb" type="range" min="0" max="100" value="0"></div>
+          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
+        </article>
+      </div>
+      <p class="hint">Педаль включается верхним переключателем. Крути уровень эффекта ползунком.</p>
     </section>
 
-    <section class="panel wide">
-      <h2>⏺ Recorder & looper</h2>
-      <p class="sub">Record the processed output, play it back, or loop it continuously.</p>
-      <div class="timer" id="timer">00:00.0</div>
-      <div class="transport">
-        <button class="primary" id="recordBtn" disabled>● Record</button>
-        <button id="stopRecBtn" disabled>■ Stop recording</button>
-        <button id="playBtn" disabled>▶ Play last take</button>
-        <button id="loopBtn" disabled>↻ Repeat: Off</button>
-        <button id="stopPlayBtn" disabled>Stop playback</button>
+    <section class="panel recorder-panel">
+      <div class="section-head"><div><h2>LOOPER / RECORDER</h2><p class="sub">Записывай обработанный звук и зацикливай тейки</p></div><span class="tag">TAKES</span></div>
+      <div class="recorder-grid">
+        <div><div class="timer" id="timer">00:00.0</div><div class="wave"><canvas id="scope"></canvas></div></div>
+        <div class="transport">
+          <button class="primary" id="recordBtn" disabled>● Record</button>
+          <button id="stopRecBtn" disabled>■ Stop recording</button>
+          <button id="playBtn" disabled>▶ Play last take</button>
+          <button id="loopBtn" disabled>↻ Repeat: Off</button>
+          <button id="stopPlayBtn" disabled>Stop playback</button>
+        </div>
       </div>
-      <div class="wave" style="margin-top:14px"><canvas id="scope"></canvas></div>
       <div class="clips" id="clips"><div class="hint">Your recordings will appear here.</div></div>
-      <div class="hint">Recording captures the processed sound. Repeat loops the selected take. Overdub / layered loops are planned for a later version.</div>
+      <div class="hint">Live audio можно выключить независимо от записи. Запись продолжит захватывать обработанный сигнал.</div>
     </section>
   </main>
   <div class="footer">AMPHORIA prototype · Audio stays in your browser · No uploads</div>
@@ -100,18 +124,19 @@ function connectGraph(){
 function applyControls(){
  if(!ctx)return;
  inputGain.gain.setTargetAtTime(+$('gain').value/100,ctx.currentTime,.025);
- const driveAmount=+$('drive').value/100;shaper.curve=driveAmount>0?makeCurve(driveAmount):null;
+ const driveAmount=$('overdriveOn').checked?+$('drive').value/100:0;shaper.curve=driveAmount>0?makeCurve(driveAmount):null;
  filter.frequency.setTargetAtTime($('toneOn').checked?+$('tone').value/100*11500+250:20000,ctx.currentTime,.03);
  delayWet.gain.setTargetAtTime($('delayOn').checked?+$('delay').value/100*.65:0,ctx.currentTime,.03);
  reverbWet.gain.setTargetAtTime($('reverbOn').checked?+$('reverb').value/100*.65:0,ctx.currentTime,.03);
  master.gain.setTargetAtTime(+$('master').value/100,ctx.currentTime,.03);
  monitorGain.gain.setTargetAtTime($('monitor').checked?1:0,ctx.currentTime,.03);
 }
-function updateLabels(){['gain','drive','tone','reverb','delay','master'].forEach(id=>$(id+'Val').textContent=$(''+id).value+(id==='gain'?'%':'%'));applyControls()}
+function updateLabels(){['gain','drive','tone','reverb','delay','master'].forEach(id=>$(id+'Val').textContent=$(''+id).value+'%');applyControls()}
 ['gain','drive','tone','reverb','delay','master'].forEach(id=>$(id).addEventListener('input',updateLabels));
 ['overdriveOn','reverbOn','delayOn','toneOn','monitor'].forEach(id=>$(id).addEventListener('change',()=>{
  if(id==='overdriveOn')$('drive').value=$('overdriveOn').checked?45:0;
  updateLabels();
+ if(id==='monitor'){$('liveState').textContent=$('monitor').checked?'ON':'OFF';$('liveState').classList.toggle('off',!$('monitor').checked)}
 }));
 async function refreshDevices(){try{const devices=await navigator.mediaDevices.enumerateDevices();const mics=devices.filter(d=>d.kind==='audioinput');$('deviceSelect').innerHTML='<option value="">Default microphone</option>';mics.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||`Microphone ${i+1}`;$('deviceSelect').append(o)})}catch(e){}}
 $('startBtn').onclick=async()=>{
@@ -129,7 +154,7 @@ $('stopBtn').onclick=()=>{
  if(stream)stream.getTracks().forEach(t=>t.stop());
  if(ctx)ctx.close();ctx=null;stream=null;
  $('startBtn').disabled=false;$('stopBtn').disabled=true;$('recordBtn').disabled=true;
- setStatus('Audio engine stopped',false);cancelAnimationFrame(meterRAF);
+ setStatus('Audio engine stopped',false);cancelAnimationFrame(meterRAF);$('liveState').textContent='OFF';$('liveState').classList.add('off');
 };
 function draw(){if(!ctx)return;const canvas=$('scope'),c=canvas.getContext('2d'),w=canvas.width=canvas.clientWidth*devicePixelRatio,h=canvas.height=canvas.clientHeight*devicePixelRatio;const data=new Uint8Array(analyser.fftSize);
  const frame=()=>{if(!ctx)return;analyser.getByteTimeDomainData(data);c.clearRect(0,0,w,h);c.beginPath();for(let i=0;i<data.length;i++){const x=i/(data.length-1)*w,y=(data[i]/255)*h;i?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle='#aa91ff';c.lineWidth=2*devicePixelRatio;c.stroke();

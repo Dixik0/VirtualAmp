@@ -8,7 +8,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=6.3">
+<link rel="stylesheet" href="./styles.css?v=6.4">
+
+<style id="amphoria-studio-64">
+@media (min-width:901px){
+ body[data-page="studio"] .main-area{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:32px 76px minmax(0,1fr) 190px!important;}
+ body[data-page="studio"] .main-area>.signal-flow{grid-column:1/-1!important;grid-row:2!important;}
+ body[data-page="studio"] .main-area>.input-panel{grid-column:1/7!important;grid-row:3!important;display:flex!important;flex-direction:column!important;min-height:0!important;}
+ body[data-page="studio"] .main-area>.amp-panel{display:none!important;}
+ body[data-page="studio"] .main-area>.pedal-section{display:block!important;grid-column:7/-1!important;grid-row:3!important;min-height:0!important;overflow:auto!important;padding:12px!important;}
+ body[data-page="studio"] .main-area>.utility-panel{display:block!important;grid-column:1/-1!important;grid-row:4!important;overflow:hidden!important;}
+ body[data-page="studio"] .input-panel>.recorder-panel{display:block!important;flex:1 1 auto!important;min-height:170px!important;margin:14px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid #45464a!important;background:transparent!important;box-shadow:none!important;overflow:auto!important;}
+ body[data-page="studio"] .pedalboard{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;}
+ body[data-page="studio"] .pedal{min-height:0!important;padding:8px 9px 7px!important;}
+ body[data-page="studio"] .pedal-name{font-size:10px!important;margin-top:8px!important;}
+ body[data-page="studio"] .pedal-desc{font-size:7px!important;min-height:12px!important;}
+ body[data-page="studio"] .pedal-knob{margin-top:6px!important;}
+ body[data-page="studio"] .compact-knob{margin-top:3px!important;}
+ body[data-page="studio"] .footswitch{margin-top:5px!important;}
+}
+@media(max-width:900px){body[data-page="studio"] .main-area>.pedal-section{display:none!important;}body[data-page="studio"] .main-area>.amp-panel{display:block!important;}}
+</style>
+
 </head>
 <body>
 <div class="workspace">

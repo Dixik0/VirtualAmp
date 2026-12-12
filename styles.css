@@ -242,3 +242,6 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
 
 /* AMPHORIA 6.4 · cache-busted companion rules */
 .pedal-gate{background:linear-gradient(145deg,#b7b9a8,#656a5a)!important}.pedal-comp{background:linear-gradient(145deg,#d0b18a,#786047)!important}.pedal-chorus{background:linear-gradient(145deg,#8fb4b0,#456d69)!important}.pedal-phaser{background:linear-gradient(145deg,#b7a0c6,#685476)!important}.pedal-flanger{background:linear-gradient(145deg,#9baec7,#4b607d)!important}
+
+/* AMPHORIA 6.5 · darker charcoal and warm hardware amber */
+:root{--bg:#08090c;--panel:#101216;--panel2:#171a20;--line:#242831;--muted:#777e8a;--text:#e9e8e4;--acid:#e6a832;--violet:#9a805d}

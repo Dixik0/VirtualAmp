@@ -8,26 +8,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=6.4">
+<link rel="stylesheet" href="./styles.css?v=6.5">
 
-<style id="amphoria-studio-64">
-@media (min-width:901px){
- body[data-page="studio"] .main-area{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:32px 76px minmax(0,1fr) 190px!important;}
- body[data-page="studio"] .main-area>.signal-flow{grid-column:1/-1!important;grid-row:2!important;}
- body[data-page="studio"] .main-area>.input-panel{grid-column:1/7!important;grid-row:3!important;display:flex!important;flex-direction:column!important;min-height:0!important;}
- body[data-page="studio"] .main-area>.amp-panel{display:none!important;}
- body[data-page="studio"] .main-area>.pedal-section{display:block!important;grid-column:7/-1!important;grid-row:3!important;min-height:0!important;overflow:auto!important;padding:12px!important;}
- body[data-page="studio"] .main-area>.utility-panel{display:block!important;grid-column:1/-1!important;grid-row:4!important;overflow:hidden!important;}
- body[data-page="studio"] .input-panel>.recorder-panel{display:block!important;flex:1 1 auto!important;min-height:170px!important;margin:14px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid #45464a!important;background:transparent!important;box-shadow:none!important;overflow:auto!important;}
- body[data-page="studio"] .pedalboard{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;}
- body[data-page="studio"] .pedal{min-height:0!important;padding:8px 9px 7px!important;}
- body[data-page="studio"] .pedal-name{font-size:10px!important;margin-top:8px!important;}
- body[data-page="studio"] .pedal-desc{font-size:7px!important;min-height:12px!important;}
- body[data-page="studio"] .pedal-knob{margin-top:6px!important;}
- body[data-page="studio"] .compact-knob{margin-top:3px!important;}
- body[data-page="studio"] .footswitch{margin-top:5px!important;}
+<style id="amphoria-studio-65">
+:root{--bg:#08090c;--panel:#101216;--panel2:#171a20;--line:#242831;--muted:#777e8a;--text:#e9e8e4;--acid:#e6a832;--violet:#9a805d}
+body{background-color:#08090c;background-image:radial-gradient(ellipse at 78% -10%,#30271938,transparent 36%),radial-gradient(ellipse at 25% 45%,#171a1820,transparent 38%)}
+@media(min-width:901px){
+ body[data-page="studio"] .main-area{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:32px 76px minmax(0,1fr) 190px!important}
+ body[data-page="studio"] .main-area>.signal-flow{grid-column:1/-1!important;grid-row:2!important}
+ body[data-page="studio"] .main-area>.input-panel{grid-column:1/7!important;grid-row:3!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+ body[data-page="studio"] .main-area>.amp-panel{display:none!important}
+ body[data-page="studio"] .main-area>.pedal-section{display:block!important;grid-column:7/-1!important;grid-row:3!important;min-height:0!important;overflow:auto!important;padding:12px!important}
+ body[data-page="studio"] .main-area>.utility-panel{display:block!important;grid-column:1/-1!important;grid-row:4!important;overflow:hidden!important}
+ body[data-page="studio"] .input-panel>.recorder-panel{display:block!important;flex:1 1 auto!important;min-height:150px!important;margin:14px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid #343941!important;background:transparent!important;box-shadow:none!important;overflow:auto!important}
+ body[data-page="studio"] .pedal-section .pedalboard{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ body[data-page="studio"] .pedal-section .pedal{min-height:0!important;padding:8px 9px 7px!important}
+ body[data-page="studio"] .pedal-section .pedal-name{font-size:10px!important;margin-top:8px!important}
+ body[data-page="studio"] .pedal-section .pedal-desc{font-size:7px!important;min-height:12px!important}
+ body[data-page="studio"] .pedal-section .pedal-knob{margin-top:6px!important}
+ body[data-page="studio"] .pedal-section .compact-knob{margin-top:3px!important}
+ body[data-page="studio"] .pedal-section .footswitch{margin-top:5px!important}
+ body[data-page="pedalboard"] .main-area>.pedal-section{display:block!important;grid-column:1/-1!important;grid-row:2!important;overflow:auto!important}
 }
-@media(max-width:900px){body[data-page="studio"] .main-area>.pedal-section{display:none!important;}body[data-page="studio"] .main-area>.amp-panel{display:block!important;}}
+@media(max-width:900px){
+ body[data-page="studio"] .main-area>.pedal-section{display:none!important}
+ body[data-page="studio"] .main-area>.amp-panel{display:block!important}
+ body[data-page="pedalboard"] .main-area>.pedal-section{display:block!important}
+}
 </style>
 
 </head>
@@ -83,25 +90,7 @@
     </section>
     </section>
 
-    <section data-page-section="studio" class="amp-panel" id="ampPanel">
-      <div class="amp-topline"><div><span class="step">02</span><span class="amp-kicker">THE AMPLIFIER</span></div><span class="amp-model">AMPHORIA / VIRTUAL SERIES 001</span></div>
-      <div class="amp-face">
-        <div class="amp-branding"><div class="amp-symbol">A</div><div><strong>AMPHORIA</strong><small>ALL-TUBE CHARACTER · DIGITAL HEART</small></div></div>
-        <div class="amp-lights"><span class="amp-led"></span><span>STANDBY</span><span class="amp-led second"></span><span>POWER</span></div>
-        <div class="amp-grille"></div>
-        <div class="amp-bottom"><span>GUITAR AMPLIFIER</span><span>DESIGNED FOR THE UNEXPECTED</span><span>01 / 01</span></div>
-      </div>
-    </section>
-
-    <section data-page-section="studio" class="panel utility-panel" id="tools">
-      <div class="panel-heading"><div class="heading-left"><span class="step">05</span><div><h2>STUDIO EXTRAS</h2><p>Little tools. Big ideas.</p></div></div><span class="live-chip">CREATIVE TOOLS</span></div>
-      <div class="tools-grid">
-        <div class="tool-card"><div class="tool-title"><strong>PRESET LIBRARY</strong><span class="tool-icon">✳</span></div><p>Pick a starting point for your next sound.</p><div class="inputrow"><select id="presetSelect" aria-label="Sound preset"><option value="clean">Crystal Clean</option><option value="crunch">Classic Crunch</option><option value="metal">Modern Metal</option><option value="ambient">Dreamy Ambient</option></select><button id="loadPresetBtn">Load preset ↗</button></div><button id="savePresetBtn" class="subtle-btn">＋ Save current preset</button><small id="presetStatus" class="tool-status">Presets stay in this browser.</small></div>
-        <div class="tool-card"><div class="tool-title"><strong>METRONOME</strong><span class="tool-icon">◷</span></div><p>Lock into the groove and keep your timing tight.</p><div class="bpm-row"><label for="bpm">TEMPO</label><output id="bpmVal">100</output><span>BPM</span></div><input id="bpm" type="range" min="40" max="240" value="100"><button id="metroBtn" class="subtle-btn">▶ Start metronome</button><small id="metroStatus" class="tool-status">Metronome ready</small></div>
-      </div>
-    </section>
-
-    <section data-page-section="pedalboard" class="panel pedal-section" id="pedals">
+    <section data-page-section="studio" class="panel pedal-section" id="pedals">
       <div class="panel-heading"><div class="heading-left"><span class="step">03</span><div><h2>YOUR PEDALBOARD</h2><p>Click on. Dial in. Find your sound.</p></div></div><span class="live-chip">SIGNAL CHAIN <b>05</b></span></div>
       <div class="pedalboard">
         <article class="pedal pedal-drive"><div class="pedal-top"><span class="pedal-type">GAIN / 01</span><label class="pedal-power"><input class="switch" id="overdriveOn" type="checkbox"><span></span></label></div><div class="pedal-name">OVERDRIVE</div><div class="pedal-desc">Warm · Crunch · Bite</div><div class="pedal-knob"><label for="drive">DRIVE <output id="driveVal">0%</output></label><input id="drive" type="range" min="0" max="100" value="0"></div><div class="pedal-knob compact-knob"><label for="odTone">TONE <output id="odToneVal">60%</output></label><input id="odTone" type="range" min="0" max="100" value="60"></div><div class="pedal-knob compact-knob"><label for="odLevel">LEVEL <output id="odLevelVal">100%</output></label><input id="odLevel" type="range" min="0" max="150" value="100"></div><div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div></article>
@@ -118,6 +107,16 @@
       </div>
       <div class="pedal-footnote"><span>✳</span> Toggle any pedal to activate it. Your signal flows left to right.</div>
     </section>
+
+    <section data-page-section="studio" class="panel utility-panel" id="tools">
+      <div class="panel-heading"><div class="heading-left"><span class="step">05</span><div><h2>STUDIO EXTRAS</h2><p>Little tools. Big ideas.</p></div></div><span class="live-chip">CREATIVE TOOLS</span></div>
+      <div class="tools-grid">
+        <div class="tool-card"><div class="tool-title"><strong>PRESET LIBRARY</strong><span class="tool-icon">✳</span></div><p>Pick a starting point for your next sound.</p><div class="inputrow"><select id="presetSelect" aria-label="Sound preset"><option value="clean">Crystal Clean</option><option value="crunch">Classic Crunch</option><option value="metal">Modern Metal</option><option value="ambient">Dreamy Ambient</option></select><button id="loadPresetBtn">Load preset ↗</button></div><button id="savePresetBtn" class="subtle-btn">＋ Save current preset</button><small id="presetStatus" class="tool-status">Presets stay in this browser.</small></div>
+        <div class="tool-card"><div class="tool-title"><strong>METRONOME</strong><span class="tool-icon">◷</span></div><p>Lock into the groove and keep your timing tight.</p><div class="bpm-row"><label for="bpm">TEMPO</label><output id="bpmVal">100</output><span>BPM</span></div><input id="bpm" type="range" min="40" max="240" value="100"><button id="metroBtn" class="subtle-btn">▶ Start metronome</button><small id="metroStatus" class="tool-status">Metronome ready</small></div>
+      </div>
+    </section>
+
+    
 
 
     <section data-page-section="lab" class="panel advanced-panel" id="lab">
@@ -144,6 +143,6 @@
     <footer class="main-footer"><span>AMPHORIA STUDIO</span><span>MADE FOR LOUD IDEAS <b>✳</b></span><span>LOCAL AUDIO · NO UPLOADS</span></footer>
   </main>
 </div>
-<script src="./app.js?v=4.1" defer></script>
+<script src="./app.js?v=4.2" defer></script>
 </body>
 </html>

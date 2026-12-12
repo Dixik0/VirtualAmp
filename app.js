@@ -4,6 +4,7 @@ let ctx, stream, source, inputGain, driveHighpass, drivePreGain, shaper, driveTo
 let clips=[], activeAudio=null, loopOn=false, startedAt=0, timerRAF, meterRAF;
 const audioSupported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioContext);
 function setStatus(text,live){$('statusText').textContent=text;$('statusDot').classList.toggle('live',!!live)}
+function updateLatencyReadout(){if(!ctx)return;const parts=[];if(Number.isFinite(ctx.baseLatency))parts.push(ctx.baseLatency*1000);if(Number.isFinite(ctx.outputLatency))parts.push(ctx.outputLatency*1000);const total=parts.reduce((a,b)=>a+b,0);$('latencyValue').textContent=parts.length?total.toFixed(1)+' ms':'Not reported';$('latencyNote').textContent=parts.length?'Оценка по показателям браузера (base + output). Bluetooth-кодек и задержка самих наушников не учитываются.':'Браузер не сообщил показатели задержки. Bluetooth-задержка не измеряется.';}
 function makeCurve(amount){const n=44100,curve=new Float32Array(n),k=1+amount*18,norm=Math.tanh(k);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;curve[i]=Math.tanh(k*x)/norm;}return curve}
 function makeHardClipCurve(amount){const n=44100,curve=new Float32Array(n),drive=1+amount*24,limit=1/(1+amount*2.2);for(let i=0;i<n;i++){const x=(i*2/(n-1)-1)*drive;curve[i]=Math.max(-limit,Math.min(limit,x))/limit;}return curve}
 function impulse(seconds=2.1,decay=2.4){const rate=ctx.sampleRate,length=rate*seconds,b=ctx.createBuffer(2,length,rate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,decay)}return b}
@@ -61,7 +62,7 @@ $('startBtn').onclick=async()=>{
  if(!audioSupported){alert('Microphone capture needs a modern browser and HTTPS or localhost.');return}
  try{
   stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:$('deviceSelect').value?{exact:$('deviceSelect').value}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  ctx=new AudioContext({latencyHint:'interactive'});await ctx.resume();connectGraph();
+  const latencyMode=$('latencyMode').value;ctx=new AudioContext({latencyHint:latencyMode});await ctx.resume();connectGraph();updateLatencyReadout();
   $('startBtn').disabled=true;$('stopBtn').disabled=false;$('recordBtn').disabled=false;
   setStatus('Microphone active',true);await refreshDevices();draw();
  }catch(e){alert('Could not start microphone: '+e.message)}
@@ -69,8 +70,9 @@ $('startBtn').onclick=async()=>{
 $('stopBtn').onclick=()=>{
  if(recorder&&recorder.state==='recording')recorder.stop();
  stopPlayback();
+ if(metroTimer){clearInterval(metroTimer);metroTimer=null;$('metroBtn').textContent='▶ Start metronome';$('metroBtn').classList.remove('active');$('metroStatus').textContent='Metronome stopped';}
  if(stream)stream.getTracks().forEach(t=>t.stop());
- if(ctx)ctx.close();ctx=null;stream=null;
+ if(ctx)ctx.close();ctx=null;stream=null;$('latencyValue').textContent='-- ms';$('latencyNote').textContent='Запусти движок, чтобы увидеть доступные показатели. Задержка Bluetooth сюда не входит.';
  $('startBtn').disabled=false;$('stopBtn').disabled=true;$('recordBtn').disabled=true;
  setStatus('Audio engine stopped',false);cancelAnimationFrame(meterRAF);$('liveState').textContent='OFF';$('liveState').classList.add('off');
 };

@@ -3,128 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AMPHORIA · Pedalboard Studio</title>
+<meta name="theme-color" content="#0b0c10">
+<title>AMPHORIA · Guitar workstation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<div class="app">
-  <header class="top">
-    <div class="brand"><div class="logo">♫</div><div><h1>AMPHORIA</h1><small>GUITAR LAB · INTERACTIVE STUDIO</small></div></div>
-    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Audio engine stopped</span></div>
-  </header>
+<div class="workspace">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">A<span>✳</span></span><span class="brand-name">AMPHORIA<small>GUITAR WORKSTATION</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="nav-link active" href="#studio"><span>◫</span> Studio <i>01</i></a>
+      <a class="nav-link" href="#pedals"><span>▦</span> Pedalboard <i>02</i></a>
+      <a class="nav-link" href="#tools"><span>✧</span> Presets & tools <i>03</i></a>
+      <a class="nav-link" href="#recorder"><span>◉</span> Recordings <i>04</i></a>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="side-engine">
+      <div class="engine-orbit"><span></span></div>
+      <strong>YOUR SOUND.<br>YOUR RULES.</strong>
+      <small>Shape your own tone.</small>
+    </div>
+    <div class="sidebar-foot"><span class="tiny-dot"></span> LOCAL AUDIO ENGINE <span class="version">v0.2</span></div>
+  </aside>
 
-  <main class="studio">
-    <section class="panel input-panel">
-      <div class="section-head"><div><h2>INPUT</h2><p class="sub">Подключение гитары через микрофон</p></div><span class="tag">BROWSER AUDIO ENGINE</span></div>
-      <div class="inputrow">
-        <select id="deviceSelect" aria-label="Microphone"><option value="">Default microphone</option></select>
-        <button class="primary" id="startBtn">▶ Start engine</button>
-        <button id="stopBtn" disabled>Stop</button>
+  <main class="main-area" id="studio">
+    <header class="topbar">
+      <div class="crumb">WORKSPACE <span>/</span> <b>STUDIO</b></div>
+      <div class="top-actions"><div class="engine-status"><span class="dot" id="statusDot"></span><span id="statusText">Engine offline</span></div><div class="avatar">DX</div></div>
+    </header>
+
+    <section class="welcome-row">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> THE SOUND LAB</div><h1>Make some <em>noise.</em></h1><p>Your guitar rig, reimagined. Plug in, shape your tone, and hit record.</p></div>
+      <div class="welcome-stamp"><span>AMPHORIA</span><b>∞</b><small>PLAY LOUD<br>STAY CREATIVE</small></div>
+    </section>
+
+    <section class="panel input-panel" aria-label="Audio input">
+      <div class="panel-heading"><div class="heading-left"><span class="step">01</span><div><h2>INPUT SIGNAL</h2><p>Get your guitar into the chain</p></div></div><span class="live-chip"><span></span> INPUT STAGE</span></div>
+      <div class="input-main">
+        <div class="input-device"><label for="deviceSelect">AUDIO SOURCE</label><select id="deviceSelect" aria-label="Microphone"><option value="">Default microphone</option></select></div>
+        <button class="primary start-button" id="startBtn"><span>▶</span> Power up</button>
+        <button class="stop-button" id="stopBtn" disabled>Stop</button>
       </div>
-      <div class="meter"><span id="meterBar"></span></div>
-      <div class="meterlabels"><span>INPUT LEVEL</span><span id="levelText">-- dB</span></div>
-      <div class="input-controls">
-        <div class="mini-control"><label for="gain">Input gain <output id="gainVal">100%</output></label><input id="gain" type="range" min="0" max="200" value="100"></div>
-        <div class="mini-control"><label for="master">Master <output id="masterVal">70%</output></label><input id="master" type="range" min="0" max="100" value="70"></div>
-      </div>
-      <div class="latency-panel">
-        <div class="latency-heading"><div><strong>AUDIO LATENCY</strong><small>Настройка задержки самого аудиодвижка</small></div><span class="latency-pill">ENGINE</span></div>
-        <div class="latency-controls">
-          <label class="latency-select-label" for="latencyMode">Engine mode
-            <select id="latencyMode">
-              <option value="interactive">Low latency · Interactive</option>
-              <option value="balanced" selected>Balanced</option>
-              <option value="playback">Stable · Playback</option>
-            </select>
-          </label>
-          <div class="latency-readout"><span>Browser estimate</span><strong id="latencyValue">-- ms</strong></div>
-        </div>
-        <p class="latency-note" id="latencyNote">Запусти движок, чтобы увидеть доступные показатели. Задержка Bluetooth сюда не входит.</p>
-      </div>
-      <div class="live-audio">
-        <div><strong>Live audio</strong><small>Слышать обработанную гитару в наушниках</small></div>
-        <label class="switch-wrap"><input class="switch" id="monitor" type="checkbox" checked><span class="switch-ui"></span></label>
-        <span class="live-state" id="liveState">ON</span>
+      <div class="signal-row"><div class="signal-meter"><div class="meter"><span id="meterBar"></span></div><div class="meter-captions"><span>INPUT LEVEL</span><span id="levelText">-- dB</span></div></div><div class="signal-control"><label for="gain">INPUT GAIN <output id="gainVal">100%</output></label><input id="gain" type="range" min="0" max="200" value="100"></div><div class="signal-control"><label for="master">MASTER <output id="masterVal">70%</output></label><input id="master" type="range" min="0" max="100" value="70"></div></div>
+      <div class="input-bottom">
+        <div class="monitor-control"><span class="monitor-icon">◖</span><div><b>Live monitoring</b><small>Hear your processed guitar</small></div><label class="switch-wrap"><input class="switch" id="monitor" type="checkbox" checked><span class="switch-ui"></span></label><span class="live-state" id="liveState">ON</span></div>
+        <div class="latency-inline"><div class="latency-top"><b>LATENCY CONTROL</b><span>ENGINE</span></div><div class="latency-controls"><label class="latency-select-label" for="latencyMode"><select id="latencyMode"><option value="interactive">Low latency · Interactive</option><option value="balanced" selected>Balanced</option><option value="playback">Stable · Playback</option></select></label><strong id="latencyValue">-- ms</strong></div><p class="latency-note" id="latencyNote">Start engine to see browser audio estimate. Bluetooth delay is not included.</p></div>
       </div>
     </section>
 
-    <section class="panel pedal-section">
-      <div class="section-head"><div><h2>PEDALBOARD</h2><p class="sub">Собери свою цепочку эффектов</p></div><span class="tag">4 EFFECTS</span></div>
+    <section class="amp-panel">
+      <div class="amp-topline"><div><span class="step">02</span><span class="amp-kicker">THE AMPLIFIER</span></div><span class="amp-model">AMPHORIA / VIRTUAL SERIES 001</span></div>
+      <div class="amp-face">
+        <div class="amp-branding"><div class="amp-symbol">A</div><div><strong>AMPHORIA</strong><small>ALL-TUBE CHARACTER · DIGITAL HEART</small></div></div>
+        <div class="amp-lights"><span class="amp-led"></span><span>STANDBY</span><span class="amp-led second"></span><span>POWER</span></div>
+        <div class="amp-grille"></div>
+        <div class="amp-bottom"><span>GUITAR AMPLIFIER</span><span>DESIGNED FOR THE UNEXPECTED</span><span>01 / 01</span></div>
+      </div>
+    </section>
+
+    <section class="panel pedal-section" id="pedals">
+      <div class="panel-heading"><div class="heading-left"><span class="step">03</span><div><h2>YOUR PEDALBOARD</h2><p>Click on. Dial in. Find your sound.</p></div></div><span class="live-chip">SIGNAL CHAIN <b>05</b></span></div>
       <div class="pedalboard">
-        <article class="pedal pedal-drive">
-          <div class="pedal-top"><span class="pedal-type">GAIN / 01</span><label class="pedal-power"><input class="switch" id="overdriveOn" type="checkbox"><span></span></label></div>
-          <div class="pedal-name">OVERDRIVE</div><div class="pedal-desc">Warm · Crunch · Bite</div>
-          <div class="pedal-knob"><label for="drive">DRIVE <output id="driveVal">0%</output></label><input id="drive" type="range" min="0" max="100" value="0"></div><div class="pedal-knob compact-knob"><label for="odTone">TONE <output id="odToneVal">60%</output></label><input id="odTone" type="range" min="0" max="100" value="60"></div><div class="pedal-knob compact-knob"><label for="odLevel">LEVEL <output id="odLevelVal">100%</output></label><input id="odLevel" type="range" min="0" max="150" value="100"></div>
-          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
-        </article>
-                <article class="pedal pedal-distortion">
-          <div class="pedal-top"><span class="pedal-type">CLIP / 02</span><label class="pedal-power"><input class="switch" id="distortionOn" type="checkbox"><span></span></label></div>
-          <div class="pedal-name">DISTORTION</div><div class="pedal-desc">Hard clip · Heavy · Aggressive</div>
-          <div class="pedal-knob"><label for="distAmount">GAIN <output id="distAmountVal">35%</output></label><input id="distAmount" type="range" min="0" max="100" value="35"></div>
-          <div class="pedal-knob compact-knob"><label for="distTone">TONE <output id="distToneVal">55%</output></label><input id="distTone" type="range" min="0" max="100" value="55"></div>
-          <div class="pedal-knob compact-knob"><label for="distLevel">LEVEL <output id="distLevelVal">75%</output></label><input id="distLevel" type="range" min="0" max="150" value="75"></div>
-          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
-        </article>
-        <article class="pedal pedal-tone">
-          <div class="pedal-top"><span class="pedal-type">FILTER / 02</span><label class="pedal-power"><input class="switch" id="toneOn" type="checkbox" checked><span></span></label></div>
-          <div class="pedal-name">TONE</div><div class="pedal-desc">Bright ↔ Dark</div>
-          <div class="pedal-knob"><label for="tone">TONE <output id="toneVal">65%</output></label><input id="tone" type="range" min="0" max="100" value="65"></div>
-          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
-        </article>
-        <article class="pedal pedal-delay">
-          <div class="pedal-top"><span class="pedal-type">ECHO / 03</span><label class="pedal-power"><input class="switch" id="delayOn" type="checkbox"><span></span></label></div>
-          <div class="pedal-name">DELAY</div><div class="pedal-desc">Echo · Repeats</div>
-          <div class="pedal-knob"><label for="delay">MIX <output id="delayVal">0%</output></label><input id="delay" type="range" min="0" max="100" value="0"></div>
-          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
-        </article>
-        <article class="pedal pedal-reverb">
-          <div class="pedal-top"><span class="pedal-type">SPACE / 04</span><label class="pedal-power"><input class="switch" id="reverbOn" type="checkbox"><span></span></label></div>
-          <div class="pedal-name">REVERB</div><div class="pedal-desc">Room · Hall · Space</div>
-          <div class="pedal-knob"><label for="reverb">MIX <output id="reverbVal">0%</output></label><input id="reverb" type="range" min="0" max="100" value="0"></div>
-          <div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div>
-        </article>
+        <article class="pedal pedal-drive"><div class="pedal-top"><span class="pedal-type">GAIN / 01</span><label class="pedal-power"><input class="switch" id="overdriveOn" type="checkbox"><span></span></label></div><div class="pedal-name">OVERDRIVE</div><div class="pedal-desc">Warm · Crunch · Bite</div><div class="pedal-knob"><label for="drive">DRIVE <output id="driveVal">0%</output></label><input id="drive" type="range" min="0" max="100" value="0"></div><div class="pedal-knob compact-knob"><label for="odTone">TONE <output id="odToneVal">60%</output></label><input id="odTone" type="range" min="0" max="100" value="60"></div><div class="pedal-knob compact-knob"><label for="odLevel">LEVEL <output id="odLevelVal">100%</output></label><input id="odLevel" type="range" min="0" max="150" value="100"></div><div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div></article>
+        <article class="pedal pedal-distortion"><div class="pedal-top"><span class="pedal-type">CLIP / 02</span><label class="pedal-power"><input class="switch" id="distortionOn" type="checkbox"><span></span></label></div><div class="pedal-name">DISTORTION</div><div class="pedal-desc">Hard clip · Heavy · Aggressive</div><div class="pedal-knob"><label for="distAmount">GAIN <output id="distAmountVal">35%</output></label><input id="distAmount" type="range" min="0" max="100" value="35"></div><div class="pedal-knob compact-knob"><label for="distTone">TONE <output id="distToneVal">55%</output></label><input id="distTone" type="range" min="0" max="100" value="55"></div><div class="pedal-knob compact-knob"><label for="distLevel">LEVEL <output id="distLevelVal">75%</output></label><input id="distLevel" type="range" min="0" max="150" value="75"></div><div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div></article>
+        <article class="pedal pedal-tone"><div class="pedal-top"><span class="pedal-type">FILTER / 03</span><label class="pedal-power"><input class="switch" id="toneOn" type="checkbox" checked><span></span></label></div><div class="pedal-name">TONE</div><div class="pedal-desc">Bright ↔ Dark</div><div class="pedal-knob"><label for="tone">TONE <output id="toneVal">65%</output></label><input id="tone" type="range" min="0" max="100" value="65"></div><div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div></article>
+        <article class="pedal pedal-delay"><div class="pedal-top"><span class="pedal-type">ECHO / 04</span><label class="pedal-power"><input class="switch" id="delayOn" type="checkbox"><span></span></label></div><div class="pedal-name">DELAY</div><div class="pedal-desc">Echo · Repeats</div><div class="pedal-knob"><label for="delay">MIX <output id="delayVal">0%</output></label><input id="delay" type="range" min="0" max="100" value="0"></div><div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div></article>
+        <article class="pedal pedal-reverb"><div class="pedal-top"><span class="pedal-type">SPACE / 05</span><label class="pedal-power"><input class="switch" id="reverbOn" type="checkbox"><span></span></label></div><div class="pedal-name">REVERB</div><div class="pedal-desc">Room · Hall · Space</div><div class="pedal-knob"><label for="reverb">MIX <output id="reverbVal">0%</output></label><input id="reverb" type="range" min="0" max="100" value="0"></div><div class="footswitch"><span class="foot-led"></span><span class="foot-button"></span></div></article>
       </div>
-      <p class="hint">Педаль включается верхним переключателем. Крути уровень эффекта ползунком.</p>
+      <div class="pedal-footnote"><span>✳</span> Toggle any pedal to activate it. Your signal flows left to right.</div>
     </section>
 
-
-    <section class="panel utility-panel">
-      <div class="section-head"><div><h2>STUDIO TOOLS</h2><p class="sub">Быстрые звуки и ритм-секция</p></div><span class="tag">TOOLS</span></div>
+    <section class="panel utility-panel" id="tools">
+      <div class="panel-heading"><div class="heading-left"><span class="step">04</span><div><h2>STUDIO EXTRAS</h2><p>Little tools. Big ideas.</p></div></div><span class="live-chip">CREATIVE TOOLS</span></div>
       <div class="tools-grid">
-        <div class="tool-card">
-          <div class="tool-title"><strong>PRESET LIBRARY</strong><span class="tool-icon">✦</span></div>
-          <p>Быстрый старт для разных жанров.</p>
-          <div class="inputrow"><select id="presetSelect" aria-label="Sound preset"><option value="clean">Crystal Clean</option><option value="crunch">Classic Crunch</option><option value="metal">Modern Metal</option><option value="ambient">Dreamy Ambient</option></select><button id="loadPresetBtn">Load</button></div>
-          <button id="savePresetBtn" class="subtle-btn">＋ Save current preset</button>
-          <small id="presetStatus" class="tool-status">Presets stay in this browser.</small>
-        </div>
-        <div class="tool-card">
-          <div class="tool-title"><strong>METRONOME</strong><span class="tool-icon">◷</span></div>
-          <p>Держи ритм во время игры.</p>
-          <div class="bpm-row"><label for="bpm">BPM</label><output id="bpmVal">100</output></div>
-          <input id="bpm" type="range" min="40" max="240" value="100">
-          <button id="metroBtn" class="subtle-btn">▶ Start metronome</button>
-          <small id="metroStatus" class="tool-status">Metronome ready</small>
-        </div>
+        <div class="tool-card"><div class="tool-title"><strong>PRESET LIBRARY</strong><span class="tool-icon">✳</span></div><p>Pick a starting point for your next sound.</p><div class="inputrow"><select id="presetSelect" aria-label="Sound preset"><option value="clean">Crystal Clean</option><option value="crunch">Classic Crunch</option><option value="metal">Modern Metal</option><option value="ambient">Dreamy Ambient</option></select><button id="loadPresetBtn">Load preset ↗</button></div><button id="savePresetBtn" class="subtle-btn">＋ Save current preset</button><small id="presetStatus" class="tool-status">Presets stay in this browser.</small></div>
+        <div class="tool-card"><div class="tool-title"><strong>METRONOME</strong><span class="tool-icon">◷</span></div><p>Lock into the groove and keep your timing tight.</p><div class="bpm-row"><label for="bpm">TEMPO</label><output id="bpmVal">100</output><span>BPM</span></div><input id="bpm" type="range" min="40" max="240" value="100"><button id="metroBtn" class="subtle-btn">▶ Start metronome</button><small id="metroStatus" class="tool-status">Metronome ready</small></div>
       </div>
     </section>
-\n    <section class="panel recorder-panel">
-      <div class="section-head"><div><h2>LOOPER / RECORDER</h2><p class="sub">Записывай обработанный звук и зацикливай тейки</p></div><span class="tag">TAKES</span></div>
-      <div class="recorder-grid">
-        <div><div class="timer" id="timer">00:00.0</div><div class="wave"><canvas id="scope"></canvas></div></div>
-        <div class="transport">
-          <button class="primary" id="recordBtn" disabled>● Record</button>
-          <button id="stopRecBtn" disabled>■ Stop recording</button>
-          <button id="playBtn" disabled>▶ Play last take</button>
-          <button id="loopBtn" disabled>↻ Repeat: Off</button>
-          <button id="stopPlayBtn" disabled>Stop playback</button>
-        </div>
-      </div>
+
+    <section class="panel recorder-panel" id="recorder">
+      <div class="panel-heading"><div class="heading-left"><span class="step">05</span><div><h2>CAPTURE THE MOMENT</h2><p>Record a riff before it disappears.</p></div></div><span class="live-chip">LOOPER / RECORDER</span></div>
+      <div class="recorder-grid"><div><div class="timer" id="timer">00:00.0</div><div class="wave"><canvas id="scope"></canvas></div></div><div class="transport"><button class="primary" id="recordBtn" disabled>● Record</button><button id="stopRecBtn" disabled>■ Stop recording</button><button id="playBtn" disabled>▶ Play last take</button><button id="loopBtn" disabled>↻ Repeat: Off</button><button id="stopPlayBtn" disabled>Stop playback</button></div></div>
       <div class="clips" id="clips"><div class="hint">Your recordings will appear here.</div></div>
-      <div class="hint">Live audio можно выключить независимо от записи. Запись продолжит захватывать обработанный сигнал.</div>
+      <div class="recorder-note">Live monitoring can be muted independently. Recording still captures the processed signal.</div>
     </section>
+    <footer class="main-footer"><span>AMPHORIA STUDIO</span><span>MADE FOR LOUD IDEAS <b>✳</b></span><span>LOCAL AUDIO · NO UPLOADS</span></footer>
   </main>
-  <div class="footer">AMPHORIA prototype · Audio stays in your browser · No uploads</div>
 </div>
 <script src="./app.js" defer></script>
 </body>

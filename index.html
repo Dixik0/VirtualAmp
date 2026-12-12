@@ -73,7 +73,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 </div>
 <script>
 const $ = id => document.getElementById(id);
-let ctx, stream, source, inputGain, shaper, filter, delayNode, delayFeedback, delayWet, convolver, reverbWet, master, analyser, mediaDest, recorder, chunks=[];
+let ctx, stream, source, inputGain, shaper, filter, delayNode, delayFeedback, delayWet, convolver, reverbWet, master, monitorGain, analyser, mediaDest, recorder, chunks=[];
 let clips=[], activeAudio=null, loopOn=false, startedAt=0, timerRAF, meterRAF;
 const audioSupported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioContext);
 function setStatus(text,live){$('statusText').textContent=text;$('statusDot').classList.toggle('live',!!live)}
@@ -88,29 +88,29 @@ function connectGraph(){
  delayWet=ctx.createGain();delayWet.gain.value=0;
  convolver=ctx.createConvolver();convolver.buffer=impulse();
  reverbWet=ctx.createGain();reverbWet.gain.value=0;
- master=ctx.createGain();analyser=ctx.createAnalyser();analyser.fftSize=2048;
+ master=ctx.createGain();monitorGain=ctx.createGain();analyser=ctx.createAnalyser();analyser.fftSize=2048;
  mediaDest=ctx.createMediaStreamDestination();
  source.connect(inputGain);inputGain.connect(shaper);shaper.connect(filter);
  filter.connect(delayNode);delayNode.connect(delayFeedback);delayFeedback.connect(delayNode);delayNode.connect(delayWet);
  filter.connect(convolver);convolver.connect(reverbWet);
  const sum=ctx.createGain();filter.connect(sum);delayWet.connect(sum);reverbWet.connect(sum);
- sum.connect(master);master.connect(analyser);analyser.connect(ctx.destination);analyser.connect(mediaDest);
+ sum.connect(master);master.connect(analyser);master.connect(mediaDest);master.connect(monitorGain);monitorGain.connect(ctx.destination);
  applyControls();
 }
 function applyControls(){
  if(!ctx)return;
  inputGain.gain.setTargetAtTime(+$('gain').value/100,ctx.currentTime,.025);
- shaper.curve=makeCurve(+$('drive').value/100);
- filter.frequency.setTargetAtTime(+$('tone').value/100*11500+250,ctx.currentTime,.03);
+ const driveAmount=+$('drive').value/100;shaper.curve=driveAmount>0?makeCurve(driveAmount):null;
+ filter.frequency.setTargetAtTime($('toneOn').checked?+$('tone').value/100*11500+250:20000,ctx.currentTime,.03);
  delayWet.gain.setTargetAtTime($('delayOn').checked?+$('delay').value/100*.65:0,ctx.currentTime,.03);
  reverbWet.gain.setTargetAtTime($('reverbOn').checked?+$('reverb').value/100*.65:0,ctx.currentTime,.03);
- master.gain.setTargetAtTime($('monitor').checked?+$('master').value/100:0,ctx.currentTime,.03);
+ master.gain.setTargetAtTime(+$('master').value/100,ctx.currentTime,.03);
+ monitorGain.gain.setTargetAtTime($('monitor').checked?1:0,ctx.currentTime,.03);
 }
 function updateLabels(){['gain','drive','tone','reverb','delay','master'].forEach(id=>$(id+'Val').textContent=$(''+id).value+(id==='gain'?'%':'%'));applyControls()}
 ['gain','drive','tone','reverb','delay','master'].forEach(id=>$(id).addEventListener('input',updateLabels));
 ['overdriveOn','reverbOn','delayOn','toneOn','monitor'].forEach(id=>$(id).addEventListener('change',()=>{
  if(id==='overdriveOn')$('drive').value=$('overdriveOn').checked?45:0;
- if(id==='toneOn'&&filter)filter.frequency.setTargetAtTime($('toneOn').checked?+$('tone').value/100*11500+250:20000,ctx.currentTime,.03);
  updateLabels();
 }));
 async function refreshDevices(){try{const devices=await navigator.mediaDevices.enumerateDevices();const mics=devices.filter(d=>d.kind==='audioinput');$('deviceSelect').innerHTML='<option value="">Default microphone</option>';mics.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||`Microphone ${i+1}`;$('deviceSelect').append(o)})}catch(e){}}
@@ -143,8 +143,8 @@ $('recordBtn').onclick=()=>{
  recorder.start();startedAt=performance.now();$('recordBtn').disabled=true;$('stopRecBtn').disabled=false;$('recordBtn').classList.add('recording');tick();
 };
 $('stopRecBtn').onclick=()=>{if(recorder&&recorder.state==='recording')recorder.stop();$('recordBtn').disabled=false;$('stopRecBtn').disabled=true;$('recordBtn').classList.remove('recording');cancelAnimationFrame(timerRAF)};
-function stopPlayback(){if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=null} $('stopPlayBtn').disabled=true;$('loopBtn').disabled=true;$('loopBtn').textContent='↻ Repeat: Off';loopOn=false}
-function playClip(index=clips.length-1){if(index<0||!clips[index])return;stopPlayback();activeAudio=new Audio(clips[index].url);activeAudio.loop=loopOn;activeAudio.onended=()=>{$('stopPlayBtn').disabled=true};activeAudio.play();$('stopPlayBtn').disabled=false;$('loopBtn').disabled=false;$('playBtn').disabled=false}
+function stopPlayback(resetLoop=true){if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=null} $('stopPlayBtn').disabled=true;$('loopBtn').disabled=true;if(resetLoop){loopOn=false;$('loopBtn').textContent='↻ Repeat: Off'}}
+function playClip(index=clips.length-1){if(index<0||!clips[index])return;stopPlayback(false);activeAudio=new Audio(clips[index].url);activeAudio.loop=loopOn;activeAudio.onended=()=>{$('stopPlayBtn').disabled=true};activeAudio.play().catch(err=>console.error('Playback failed:',err));$('stopPlayBtn').disabled=false;$('loopBtn').disabled=false;$('playBtn').disabled=false}
 $('playBtn').onclick=()=>playClip();
 $('loopBtn').onclick=()=>{loopOn=!loopOn;$('loopBtn').textContent='↻ Repeat: '+(loopOn?'On':'Off');if(activeAudio)activeAudio.loop=loopOn};
 $('stopPlayBtn').onclick=stopPlayback;

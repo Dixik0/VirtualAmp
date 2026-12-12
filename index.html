@@ -19,7 +19,7 @@
       <a class="nav-link active" href="#studio" data-page="studio"><span>◫</span> Studio <i>01</i></a>
       <a class="nav-link" href="#pedals" data-page="pedalboard"><span>▦</span> Pedalboard <i>02</i></a>
       <a class="nav-link" href="#lab" data-page="lab"><span>⌁</span> Sound Lab <i>03</i></a>
-      <a class="nav-link" href="#recorder" data-page="recordings"><span>◉</span> Recordings <i>04</i></a>
+      <a class="nav-link" href="#studio" data-page="studio"><span>◉</span> Recorder <i>04</i></a>
     </nav>
     <div class="sidebar-spacer"></div>
     <div class="side-engine">
@@ -54,6 +54,12 @@
         <div class="monitor-control"><span class="monitor-icon">◖</span><div><b>Live monitoring</b><small>Hear your processed guitar</small></div><label class="switch-wrap"><input class="switch" id="monitor" type="checkbox" checked><span class="switch-ui"></span></label><span class="live-state" id="liveState">ON</span></div>
         <div class="latency-inline"><div class="latency-top"><b>LATENCY CONTROL</b><span>ENGINE</span></div><div class="latency-controls"><label class="latency-select-label" for="latencyMode"><select id="latencyMode"><option value="interactive">Low latency · Interactive</option><option value="balanced" selected>Balanced</option><option value="playback">Stable · Playback</option></select></label><strong id="latencyValue">-- ms</strong></div><p class="latency-note" id="latencyNote">Start engine to see browser audio estimate. Bluetooth delay is not included.</p></div>
       </div>
+    <section class="recorder-panel" id="recorder">
+      <div class="panel-heading"><div class="heading-left"><span class="step">06</span><div><h2>CAPTURE THE MOMENT</h2><p>Record a riff before it disappears.</p></div></div><span class="live-chip">LOOPER / RECORDER</span></div>
+      <div class="recorder-grid"><div><div class="timer" id="timer">00:00.0</div><div class="wave"><canvas id="scope"></canvas></div></div><div class="transport"><button class="primary" id="recordBtn" disabled>● Record</button><button id="stopRecBtn" disabled>■ Stop recording</button><button id="playBtn" disabled>▶ Play last take</button><button id="loopBtn" disabled>↻ Repeat: Off</button><button id="stopPlayBtn" disabled>Stop playback</button></div></div>
+      <div class="clips" id="clips"><div class="hint">Your recordings will appear here.</div></div>
+      <div class="recorder-note">Live monitoring can be muted independently. Recording still captures the processed signal.</div>
+    </section>
     </section>
 
     <section data-page-section="studio" class="amp-panel" id="ampPanel">
@@ -107,12 +113,7 @@
 
 
 
-    <section data-page-section="recordings" class="panel recorder-panel" id="recorder">
-      <div class="panel-heading"><div class="heading-left"><span class="step">06</span><div><h2>CAPTURE THE MOMENT</h2><p>Record a riff before it disappears.</p></div></div><span class="live-chip">LOOPER / RECORDER</span></div>
-      <div class="recorder-grid"><div><div class="timer" id="timer">00:00.0</div><div class="wave"><canvas id="scope"></canvas></div></div><div class="transport"><button class="primary" id="recordBtn" disabled>● Record</button><button id="stopRecBtn" disabled>■ Stop recording</button><button id="playBtn" disabled>▶ Play last take</button><button id="loopBtn" disabled>↻ Repeat: Off</button><button id="stopPlayBtn" disabled>Stop playback</button></div></div>
-      <div class="clips" id="clips"><div class="hint">Your recordings will appear here.</div></div>
-      <div class="recorder-note">Live monitoring can be muted independently. Recording still captures the processed signal.</div>
-    </section>
+
     <footer class="main-footer"><span>AMPHORIA STUDIO</span><span>MADE FOR LOUD IDEAS <b>✳</b></span><span>LOCAL AUDIO · NO UPLOADS</span></footer>
   </main>
 </div>

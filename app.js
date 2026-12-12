@@ -46,7 +46,8 @@ function applySoundLab(){
  labFlangeWet.gain.setTargetAtTime($('flangerOn').checked?+$('flangerDepth').value/100*.65:0,now,.04);
  labFlangeLfo.frequency.setTargetAtTime(.08+(+$('flangerDepth').value/100)*.9,now,.04);
 }
-\nfunction connectGraph(){
+
+function connectGraph(){
  source=ctx.createMediaStreamSource(stream);
  inputGain=ctx.createGain();driveHighpass=ctx.createBiquadFilter();driveHighpass.type='highpass';driveHighpass.frequency.value=105;driveHighpass.Q.value=.707;
  drivePreGain=ctx.createGain();shaper=ctx.createWaveShaper();shaper.oversample='4x';driveToneFilter=ctx.createBiquadFilter();driveToneFilter.type='lowpass';driveToneFilter.frequency.value=6500;driveLevel=ctx.createGain();
@@ -85,7 +86,8 @@ function applyControls(){
  filter.frequency.setTargetAtTime($('toneOn').checked?+$('tone').value/100*11500+250:20000,ctx.currentTime,.03);
  delayWet.gain.setTargetAtTime($('delayOn').checked?+$('delay').value/100*.65:0,ctx.currentTime,.03);
  reverbWet.gain.setTargetAtTime($('reverbOn').checked?+$('reverb').value/100*.65:0,ctx.currentTime,.03);
- master.gain.setTargetAtTime(+$('master').value/100,ctx.currentTime,.03);\n applySoundLab();
+ master.gain.setTargetAtTime(+$('master').value/100,ctx.currentTime,.03);
+ applySoundLab();
  monitorGain.gain.setTargetAtTime($('monitor').checked?1:0,ctx.currentTime,.03);
 }
 function updateLabels(){['gain','drive','tone','reverb','delay','master','odTone','odLevel','distAmount','distTone','distLevel'].forEach(id=>$(id+'Val').textContent=$(''+id).value+'%');applyControls()}
@@ -189,7 +191,8 @@ $('metroBtn').addEventListener('click',()=>{
  $('metroBtn').textContent='Ⅱ Stop metronome';$('metroBtn').classList.add('active');$('metroStatus').textContent='Ticking at '+$('bpm').value+' BPM';
 });
 $('bpm').addEventListener('change',()=>{if(metroTimer){clearInterval(metroTimer);metroTimer=setInterval(metroClick,60000/+$('bpm').value);$('metroStatus').textContent='Ticking at '+$('bpm').value+' BPM'}});
-\n
+
+
 /* Sound Lab controls */
 ['gateOn','cabOn','compOn','chorusOn','phaserOn','flangerOn','gateThreshold','cabType','compAmount','chorusDepth','phaserRate','flangerDepth'].forEach(id=>{
  const node=$(id);node.addEventListener('input',()=>{const out=$(id+'Val');if(out)out.textContent=id==='gateThreshold'?node.value+' dB':id==='cabType'?node.selectedOptions[0].textContent:node.value+'%';applySoundLab()});

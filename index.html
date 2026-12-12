@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMPHORIA · Guitar Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#141923;--panel2:#1a2230;--line:#273244;--muted:#8c9ab0;--text:#eef3fb;--accent:#9a7bff;--green:#54d6a0;--red:#ff637d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252044 0%,transparent 48%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{border:1px solid var(--line);background:#202a39;color:var(--text);border-radius:11px;padding:10px 14px;cursor:pointer;transition:.15s}button:hover{border-color:#7663c7;transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#8568f4,#6048c9);border:0}.recording{background:#522433;border-color:#a9445d}.app{max-width:1120px;margin:auto;padding:26px 20px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#a88aff,#5944c4);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 30px #7759df44}.brand h1{font-size:18px;letter-spacing:2px;margin:0}.brand small{color:var(--muted)}.status{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#68758a}.dot.live{background:var(--green);box-shadow:0 0 12px #54d6a0aa}
+.layout{display:grid;grid-template-columns:1.35fr .9fr;gap:16px}.panel{background:linear-gradient(180deg,#171e29,#121720);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 45px #0003}.panel h2{font-size:14px;letter-spacing:.8px;text-transform:uppercase;margin:0 0 15px}.sub{color:var(--muted);font-size:12px;margin-top:-9px;margin-bottom:15px}.wide{grid-column:1/-1}.inputrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.inputrow select{flex:1;min-width:180px;background:#0d131c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.meter{height:9px;background:#080c12;border-radius:20px;overflow:hidden;margin:13px 0 5px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#55d6a0,#d3d66d,#ff667f);border-radius:20px;transition:width .08s}.meterlabels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.knob{background:#101620;border:1px solid #222e40;border-radius:14px;padding:13px}.knob label{display:flex;justify-content:space-between;color:#cbd5e4;font-size:12px;margin-bottom:8px}.knob output{color:#b9a7ff;font-variant-numeric:tabular-nums}.knob input{width:100%;accent-color:var(--accent)}.toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222b38}.toggle:last-child{border:0}.toggle small{display:block;color:var(--muted);margin-top:2px}.switch{accent-color:var(--accent);width:18px;height:18px}.transport{display:flex;gap:9px;flex-wrap:wrap}.timer{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:1px;margin:4px 0 14px}.wave{height:72px;background:#0b1119;border:1px solid #202b3b;border-radius:12px;overflow:hidden;position:relative}.wave canvas{width:100%;height:100%;display:block}.clips{display:grid;gap:8px;margin-top:12px}.clip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#101722;border:1px solid #273244;border-radius:11px}.clip small{color:var(--muted)}.clip button{padding:7px 10px}.hint{color:var(--muted);font-size:12px;margin-top:13px}.tag{display:inline-flex;padding:4px 8px;border-radius:7px;background:#2b2447;color:#c9bbff;font-size:11px}.footer{text-align:center;color:#69778b;font-size:11px;margin-top:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}.controls{grid-template-columns:repeat(2,1fr)}.app{padding:18px 12px 35px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">♫</div><div><h1>AMPHORIA</h1><small>GUITAR LAB · BROWSER PROTOTYPE</small></div></div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Audio engine stopped</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>🎙 Input & monitoring</h2>
+      <p class="sub">Choose your microphone, then start the audio engine.</p>
+      <div class="inputrow">
+        <select id="deviceSelect" aria-label="Microphone"><option value="">Default microphone</option></select>
+        <button class="primary" id="startBtn">Start engine</button>
+        <button id="stopBtn" disabled>Stop</button>
+      </div>
+      <div class="meter"><span id="meterBar"></span></div>
+      <div class="meterlabels"><span>Input level</span><span id="levelText">-- dB</span></div>
+      <div class="controls">
+        <div class="knob"><label for="gain">Input gain <output id="gainVal">100%</output></label><input id="gain" type="range" min="0" max="200" value="100"></div>
+        <div class="knob"><label for="drive">Drive <output id="driveVal">0%</output></label><input id="drive" type="range" min="0" max="100" value="0"></div>
+        <div class="knob"><label for="tone">Tone <output id="toneVal">65%</output></label><input id="tone" type="range" min="0" max="100" value="65"></div>
+        <div class="knob"><label for="reverb">Reverb <output id="reverbVal">0%</output></label><input id="reverb" type="range" min="0" max="100" value="0"></div>
+        <div class="knob"><label for="delay">Delay <output id="delayVal">0%</output></label><input id="delay" type="range" min="0" max="100" value="0"></div>
+        <div class="knob"><label for="master">Master <output id="masterVal">70%</output></label><input id="master" type="range" min="0" max="100" value="70"></div>
+      </div>
+      <div class="toggle"><div><strong>Monitor processed sound</strong><small>Hear the effects in your headphones</small></div><input class="switch" id="monitor" type="checkbox" checked></div>
+      <div class="hint">Tip: use headphones, not speakers, to prevent the microphone from picking up its own output.</div>
+    </section>
+
+    <section class="panel">
+      <h2>🎛 Effects rack</h2>
+      <p class="sub">Simple controls. Start subtle, then turn things up.</p>
+      <div class="toggle"><div><strong>Overdrive</strong><small>Warm, crunchy saturation</small></div><input class="switch" id="overdriveOn" type="checkbox"></div>
+      <div class="toggle"><div><strong>Reverb</strong><small>Adds room / hall ambience</small></div><input class="switch" id="reverbOn" type="checkbox"></div>
+      <div class="toggle"><div><strong>Delay</strong><small>Repeats the notes</small></div><input class="switch" id="delayOn" type="checkbox"></div>
+      <div class="toggle"><div><strong>Low-pass tone</strong><small>Darkens the guitar sound</small></div><input class="switch" id="toneOn" type="checkbox" checked></div>
+      <div style="margin-top:16px"><span class="tag">BROWSER AUDIO · LIVE PROCESSING</span></div>
+      <p class="hint">This is a first prototype. It is not a full amp/cabinet simulator yet.</p>
+    </section>
+
+    <section class="panel wide">
+      <h2>⏺ Recorder & looper</h2>
+      <p class="sub">Record the processed output, play it back, or loop it continuously.</p>
+      <div class="timer" id="timer">00:00.0</div>
+      <div class="transport">
+        <button class="primary" id="recordBtn" disabled>● Record</button>
+        <button id="stopRecBtn" disabled>■ Stop recording</button>
+        <button id="playBtn" disabled>▶ Play last take</button>
+        <button id="loopBtn" disabled>↻ Repeat: Off</button>
+        <button id="stopPlayBtn" disabled>Stop playback</button>
+      </div>
+      <div class="wave" style="margin-top:14px"><canvas id="scope"></canvas></div>
+      <div class="clips" id="clips"><div class="hint">Your recordings will appear here.</div></div>
+      <div class="hint">Recording captures the processed sound. Repeat loops the selected take. Overdub / layered loops are planned for a later version.</div>
+    </section>
+  </main>
+  <div class="footer">AMPHORIA prototype · Audio stays in your browser · No uploads</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let ctx, stream, source, inputGain, shaper, filter, delayNode, delayFeedback, delayWet, convolver, reverbWet, master, analyser, mediaDest, recorder, chunks=[];
+let clips=[], activeAudio=null, loopOn=false, startedAt=0, timerRAF, meterRAF;
+const audioSupported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioContext);
+function setStatus(text,live){$('statusText').textContent=text;$('statusDot').classList.toggle('live',!!live)}
+function makeCurve(amount){const n=44100,curve=new Float32Array(n),k=amount*180+1;for(let i=0;i<n;i++){const x=i*2/n-1;curve[i]=((3+k)*x*20*Math.PI/180)/(Math.PI+k*Math.abs(x));}return curve}
+function impulse(seconds=2.1,decay=2.4){const rate=ctx.sampleRate,length=rate*seconds,b=ctx.createBuffer(2,length,rate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,decay)}return b}
+function connectGraph(){
+ source=ctx.createMediaStreamSource(stream);
+ inputGain=ctx.createGain();shaper=ctx.createWaveShaper();shaper.oversample='4x';
+ filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=9000;
+ delayNode=ctx.createDelay(1);delayNode.delayTime.value=.28;
+ delayFeedback=ctx.createGain();delayFeedback.gain.value=.24;
+ delayWet=ctx.createGain();delayWet.gain.value=0;
+ convolver=ctx.createConvolver();convolver.buffer=impulse();
+ reverbWet=ctx.createGain();reverbWet.gain.value=0;
+ master=ctx.createGain();analyser=ctx.createAnalyser();analyser.fftSize=2048;
+ mediaDest=ctx.createMediaStreamDestination();
+ source.connect(inputGain);inputGain.connect(shaper);shaper.connect(filter);
+ filter.connect(delayNode);delayNode.connect(delayFeedback);delayFeedback.connect(delayNode);delayNode.connect(delayWet);
+ filter.connect(convolver);convolver.connect(reverbWet);
+ const sum=ctx.createGain();filter.connect(sum);delayWet.connect(sum);reverbWet.connect(sum);
+ sum.connect(master);master.connect(analyser);analyser.connect(ctx.destination);analyser.connect(mediaDest);
+ applyControls();
+}
+function applyControls(){
+ if(!ctx)return;
+ inputGain.gain.setTargetAtTime(+$('gain').value/100,ctx.currentTime,.025);
+ shaper.curve=makeCurve(+$('drive').value/100);
+ filter.frequency.setTargetAtTime(+$('tone').value/100*11500+250,ctx.currentTime,.03);
+ delayWet.gain.setTargetAtTime($('delayOn').checked?+$('delay').value/100*.65:0,ctx.currentTime,.03);
+ reverbWet.gain.setTargetAtTime($('reverbOn').checked?+$('reverb').value/100*.65:0,ctx.currentTime,.03);
+ master.gain.setTargetAtTime($('monitor').checked?+$('master').value/100:0,ctx.currentTime,.03);
+}
+function updateLabels(){['gain','drive','tone','reverb','delay','master'].forEach(id=>$(id+'Val').textContent=$(''+id).value+(id==='gain'?'%':'%'));applyControls()}
+['gain','drive','tone','reverb','delay','master'].forEach(id=>$(id).addEventListener('input',updateLabels));
+['overdriveOn','reverbOn','delayOn','toneOn','monitor'].forEach(id=>$(id).addEventListener('change',()=>{
+ if(id==='overdriveOn')$('drive').value=$('overdriveOn').checked?45:0;
+ if(id==='toneOn'&&filter)filter.frequency.setTargetAtTime($('toneOn').checked?+$('tone').value/100*11500+250:20000,ctx.currentTime,.03);
+ updateLabels();
+}));
+async function refreshDevices(){try{const devices=await navigator.mediaDevices.enumerateDevices();const mics=devices.filter(d=>d.kind==='audioinput');$('deviceSelect').innerHTML='<option value="">Default microphone</option>';mics.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||`Microphone ${i+1}`;$('deviceSelect').append(o)})}catch(e){}}
+$('startBtn').onclick=async()=>{
+ if(!audioSupported){alert('Microphone capture needs a modern browser and HTTPS or localhost.');return}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:$('deviceSelect').value?{exact:$('deviceSelect').value}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  ctx=new AudioContext({latencyHint:'interactive'});await ctx.resume();connectGraph();
+  $('startBtn').disabled=true;$('stopBtn').disabled=false;$('recordBtn').disabled=false;
+  setStatus('Microphone active',true);await refreshDevices();draw();
+ }catch(e){alert('Could not start microphone: '+e.message)}
+};
+$('stopBtn').onclick=()=>{
+ if(recorder&&recorder.state==='recording')recorder.stop();
+ stopPlayback();
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ if(ctx)ctx.close();ctx=null;stream=null;
+ $('startBtn').disabled=false;$('stopBtn').disabled=true;$('recordBtn').disabled=true;
+ setStatus('Audio engine stopped',false);cancelAnimationFrame(meterRAF);
+};
+function draw(){if(!ctx)return;const canvas=$('scope'),c=canvas.getContext('2d'),w=canvas.width=canvas.clientWidth*devicePixelRatio,h=canvas.height=canvas.clientHeight*devicePixelRatio;const data=new Uint8Array(analyser.fftSize);
+ const frame=()=>{if(!ctx)return;analyser.getByteTimeDomainData(data);c.clearRect(0,0,w,h);c.beginPath();for(let i=0;i<data.length;i++){const x=i/(data.length-1)*w,y=(data[i]/255)*h;i?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle='#aa91ff';c.lineWidth=2*devicePixelRatio;c.stroke();
+ let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}const rms=Math.sqrt(sum/data.length),db=rms>0?20*Math.log10(rms):-60;$('meterBar').style.width=Math.min(100,Math.max(0,(db+55)/55*100))+'%';$('levelText').textContent=db.toFixed(1)+' dB';meterRAF=requestAnimationFrame(frame)};frame()}
+function timeString(ms){const s=ms/1000,m=Math.floor(s/60),sec=Math.floor(s%60),t=Math.floor((s%1)*10);return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${t}`}
+function tick(){if(recorder&&recorder.state==='recording')$('timer').textContent=timeString(performance.now()-startedAt);timerRAF=requestAnimationFrame(tick)}
+$('recordBtn').onclick=()=>{
+ if(!mediaDest)return;
+ chunks=[];recorder=new MediaRecorder(mediaDest.stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'}),url=URL.createObjectURL(blob);clips.push({blob,url,name:`Take ${clips.length+1}`,duration:performance.now()-startedAt});renderClips();$('playBtn').disabled=false};
+ recorder.start();startedAt=performance.now();$('recordBtn').disabled=true;$('stopRecBtn').disabled=false;$('recordBtn').classList.add('recording');tick();
+};
+$('stopRecBtn').onclick=()=>{if(recorder&&recorder.state==='recording')recorder.stop();$('recordBtn').disabled=false;$('stopRecBtn').disabled=true;$('recordBtn').classList.remove('recording');cancelAnimationFrame(timerRAF)};
+function stopPlayback(){if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=null} $('stopPlayBtn').disabled=true;$('loopBtn').disabled=true;$('loopBtn').textContent='↻ Repeat: Off';loopOn=false}
+function playClip(index=clips.length-1){if(index<0||!clips[index])return;stopPlayback();activeAudio=new Audio(clips[index].url);activeAudio.loop=loopOn;activeAudio.onended=()=>{$('stopPlayBtn').disabled=true};activeAudio.play();$('stopPlayBtn').disabled=false;$('loopBtn').disabled=false;$('playBtn').disabled=false}
+$('playBtn').onclick=()=>playClip();
+$('loopBtn').onclick=()=>{loopOn=!loopOn;$('loopBtn').textContent='↻ Repeat: '+(loopOn?'On':'Off');if(activeAudio)activeAudio.loop=loopOn};
+$('stopPlayBtn').onclick=stopPlayback;
+function renderClips(){const root=$('clips');root.innerHTML='';clips.forEach((clip,i)=>{const row=document.createElement('div');row.className='clip';const info=document.createElement('div');info.innerHTML=`<strong>${clip.name}</strong><br><small>${timeString(clip.duration)}</small>`;const actions=document.createElement('div');const play=document.createElement('button');play.textContent='▶';play.title='Play take';play.onclick=()=>playClip(i);const download=document.createElement('button');download.textContent='↓';download.title='Download take';download.onclick=()=>{const a=document.createElement('a');a.href=clip.url;a.download=`amphoria-${i+1}.webm`;a.click()};actions.append(play,download);row.append(info,actions);root.append(row)})}
+refreshDevices();
+</script>
+</body>
+</html>

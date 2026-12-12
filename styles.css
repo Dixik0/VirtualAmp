@@ -37,3 +37,74 @@ html{scroll-padding-top:76px}body{background:#111214;background-image:linear-gra
 @media(min-width:1100px){.input-panel,.amp-panel,.pedal-section,.advanced-panel,.utility-panel,.recorder-panel{grid-column:1}.main-area{grid-template-columns:minmax(0,1fr) 285px}.input-panel{grid-row:auto}.amp-panel{grid-column:1}.pedal-section{grid-column:1}.advanced-panel{grid-column:1}.utility-panel{grid-column:1}.recorder-panel{grid-column:1}}
 @media(max-width:900px){.main-area{display:flex;flex-direction:column;padding:0 9px 18px}.main-area>*{width:100%}.sidebar{height:auto;min-height:58px;overflow-x:auto}.side-nav{flex-shrink:0}.pedalboard{grid-template-columns:repeat(2,minmax(0,1fr))}.advanced-grid.soundlab-effects-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.flow-node{min-width:90px}.flow-wire{min-width:10px}}
 @media(max-width:560px){.sidebar{padding:7px 9px;align-items:flex-start;flex-direction:column;height:auto}.brand{border:0;padding:0}.side-nav{margin:6px 0 0;width:100%;overflow-x:auto}.nav-link{white-space:nowrap}.welcome-stamp{display:none}.welcome-row h1{font-size:20px}.signal-row{display:grid;grid-template-columns:1fr 1fr}.flow-track{overflow-x:auto}.flow-node{min-width:100px}.pedalboard,.advanced-grid.soundlab-effects-grid,.lab-bottom.soundlab-tools-grid{grid-template-columns:1fr!important}.recorder-grid{grid-template-columns:1fr}.input-main{flex-wrap:wrap}.input-device{width:100%}}
+
+
+/* AMPHORIA 5.0 · single-screen console */
+@media (min-width: 1101px) and (min-height: 720px) {
+  html, body { height:100%; overflow:hidden; }
+  .workspace { height:100vh; min-height:0; }
+  .sidebar { height:52px; min-height:52px; padding:0 14px; }
+  .brand { padding-right:12px; }
+  .brand-mark { width:27px;height:27px; }
+  .side-nav { margin-left:10px; }
+  .nav-link { height:30px;padding:0 9px;font-size:9px; }
+  .main-area {
+    height:calc(100vh - 52px);
+    max-width:none; margin:0; padding:8px 10px;
+    display:grid;
+    grid-template-columns:minmax(245px, .92fr) minmax(300px, 1.15fr) minmax(310px, 1.18fr);
+    grid-template-rows:30px 66px minmax(230px, 0.92fr) minmax(300px, 1.25fr) 142px;
+    gap:7px;
+    overflow:hidden; align-items:stretch;
+  }
+  .topbar { grid-column:1/-1;grid-row:1;height:30px;margin:0;padding:0 10px; }
+  .welcome-row { display:none; }
+  .signal-flow { grid-column:1/-1;grid-row:2;margin:0;padding:6px 10px;min-height:0; }
+  .flow-track { margin-top:4px; }
+  .flow-node { min-width:90px;padding:4px 7px; }
+  .flow-node small { font-size:6px; }
+  .flow-node strong { font-size:8px; }
+  .input-panel { grid-column:1;grid-row:3;min-height:0;overflow:auto;margin:0;padding:9px; }
+  .amp-panel { grid-column:2;grid-row:3;min-height:0;overflow:hidden;margin:0;padding:8px; }
+  .amp-face { height:calc(100% - 22px); }
+  .amp-grille { height:calc(100% - 100px);min-height:55px; }
+  .pedal-section { grid-column:3;grid-row:3;min-height:0;overflow:auto;margin:0;padding:9px; }
+  .pedalboard { grid-template-columns:repeat(2,minmax(0,1fr));gap:6px; }
+  .pedal { min-height:0;padding:7px; }
+  .pedal-drive,.pedal-distortion { min-height:0; }
+  .pedal-name { margin-top:7px;font-size:10px; }
+  .pedal-desc { font-size:7px;min-height:12px; }
+  .pedal-knob { margin-top:5px; }
+  .compact-knob { margin-top:2px; }
+  .footswitch { margin-top:4px; }
+  .pedal-footnote { margin-top:5px; }
+  .advanced-panel { grid-column:1/3;grid-row:4;min-height:0;overflow:auto;margin:0;padding:9px; }
+  .panel-heading { margin-bottom:6px;padding-bottom:5px; }
+  .advanced-grid.soundlab-effects-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px; }
+  .fx-card { min-height:0;padding:7px; }
+  .fx-card p { min-height:0;margin:3px 0 5px;font-size:7px; }
+  .fx-card input[type=range] { margin-top:2px; }
+  .lab-bottom.soundlab-tools-grid { grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;margin-top:6px; }
+  .lab-tool { min-width:0;padding:7px; }
+  .lab-tool p { margin:3px 0 5px; }
+  .tuner-readout { margin:3px 0; }
+  .tuner-readout strong { font-size:22px; }
+  .spectrum-canvas { height:36px; }
+  .utility-panel { grid-column:3;grid-row:4;min-height:0;overflow:auto;margin:0;padding:9px; }
+  .tools-grid { grid-template-columns:1fr;gap:6px; }
+  .tool-card { padding:8px; }
+  .tool-card p { margin:3px 0 6px; }
+  .recorder-panel { grid-column:1/-1;grid-row:5;min-height:0;overflow:auto;margin:0;padding:8px 10px; }
+  .recorder-grid { grid-template-columns:minmax(180px,.8fr) minmax(350px,1.5fr);gap:10px; }
+  .timer { font-size:20px;margin:0 0 4px; }
+  .wave { height:35px; }
+  .transport { gap:5px; }
+  .transport button { padding:6px 8px;flex:1 1 100px; }
+  .clips { display:flex;gap:5px;margin-top:5px; }
+  .clip { padding:4px 7px; }
+  .recorder-note,.hint { margin-top:4px; }
+  .main-footer { display:none; }
+}
+@media (max-width:1100px) {
+  html,body { height:auto;overflow:auto; }
+}

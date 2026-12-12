@@ -38,3 +38,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tool-card input[type=range]{width:100%;accent-color:#a78bfa}
 #metroBtn.active{background:#254638;border-color:#4b9b75}
 @media(max-width:620px){.tools-grid{grid-template-columns:1fr}}
+
+
+/* Audio latency controls */
+.latency-panel{margin-top:18px;padding:14px 15px;border:1px solid #34304f;border-radius:13px;background:linear-gradient(120deg,#211d35,#111923)}
+.latency-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.latency-heading strong,.latency-heading small{display:block}.latency-heading strong{font-size:11px;letter-spacing:1.1px}.latency-heading small{font-size:11px;color:var(--muted);margin-top:3px}.latency-pill{font-size:9px;letter-spacing:1px;padding:4px 7px;border-radius:6px;background:#342c55;color:#d2c5ff}
+.latency-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px;margin-top:12px}.latency-select-label{display:grid;gap:6px;color:#cbd5e4;font-size:11px}.latency-select-label select{width:100%;background:#0d131c;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px}.latency-readout{min-width:100px;text-align:right}.latency-readout span{display:block;color:var(--muted);font-size:10px}.latency-readout strong{font-size:19px;font-variant-numeric:tabular-nums;color:#c4b5fd}.latency-note{font-size:10px;line-height:1.5;color:#9aa7bb;margin:9px 0 0}
+@media(max-width:480px){.latency-controls{grid-template-columns:1fr}.latency-readout{text-align:left}}

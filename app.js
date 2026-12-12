@@ -217,3 +217,24 @@ let labRAF=0;
 function drawSoundLab(){if(!ctx||!analyser)return;const can=$('spectrumCanvas'),g=can.getContext('2d'),w=can.width=Math.max(1,Math.floor(can.clientWidth*devicePixelRatio)),h=can.height=Math.max(1,Math.floor(can.clientHeight*devicePixelRatio)),freq=new Uint8Array(analyser.frequencyBinCount),time=new Float32Array(analyser.fftSize);analyser.getByteFrequencyData(freq);analyser.getFloatTimeDomainData(time);g.clearRect(0,0,w,h);for(let i=0;i<64;i++){const v=freq[Math.floor(i/64*freq.length)]/255,bh=v*h*.94;g.fillStyle='#e9a83b';g.fillRect(i*w/64,h-bh,Math.max(1,w/64-2),bh);}const hz=labAutoCorrelate(time,ctx.sampleRate);if(hz>0&&hz<1400){const midi=Math.round(69+12*Math.log2(hz/440)),target=440*Math.pow(2,(midi-69)/12),names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],note=names[(midi%12+12)%12]+(Math.floor(midi/12)-1),cents=Math.round(1200*Math.log2(hz/target));$('tunerNote').textContent=note;$('tunerHz').textContent=hz.toFixed(1)+' Hz';$('tunerCents').textContent=(cents>0?'+':'')+cents+'¢';$('tunerNeedle').style.left=Math.max(2,Math.min(98,50+cents/50*45))+'%';}else{$('tunerNote').textContent='--';$('tunerHz').textContent='Play a clear note';$('tunerCents').textContent='0¢';$('tunerNeedle').style.left='50%';}labRAF=requestAnimationFrame(drawSoundLab);}
 $('startBtn').addEventListener('click',()=>{const wait=()=>{if(ctx&&analyser){cancelAnimationFrame(labRAF);drawSoundLab();}else if(!ctx)setTimeout(wait,100);};setTimeout(wait,250);});
 $('stopBtn').addEventListener('click',()=>{cancelAnimationFrame(labRAF);$('tunerNote').textContent='--';$('tunerHz').textContent='Start engine to tune';$('tunerCents').textContent='0¢';const can=$('spectrumCanvas'),g=can.getContext('2d');g.clearRect(0,0,can.width,can.height);});
+
+
+// AMPHORIA 6.0 page navigation
+(function initPageNavigation(){
+ const links=[...document.querySelectorAll('.nav-link[data-page]')];
+ const title=document.getElementById('pageTitle');
+ const labels={studio:'STUDIO',pedalboard:'PEDALBOARD',lab:'SOUND LAB',tools:'PRESETS & TOOLS',recordings:'RECORDINGS'};
+ function showPage(page){
+  if(!labels[page])page='studio';
+  document.body.dataset.page=page;
+  links.forEach(link=>link.classList.toggle('active',link.dataset.page===page));
+  if(title)title.textContent=labels[page];
+  history.replaceState(null,'','#'+page);
+ }
+ links.forEach(link=>link.addEventListener('click',event=>{
+  event.preventDefault();
+  showPage(link.dataset.page);
+ }));
+ const initial=location.hash.replace('#','');
+ showPage(labels[initial]?initial:'studio');
+})();
